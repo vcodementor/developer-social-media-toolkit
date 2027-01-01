@@ -14,6 +14,6 @@ Read `${CLAUDE_PLUGIN_ROOT}/commands/create.md` and follow its steps, using the 
 - **Step 4, the words:** use `dev-social-toolkit:write-ad` for all of them, and ask its questions once. Show me the ads and the setup sheets together for approval.
 - **Step 5, the files:** use `dev-social-toolkit:make-image` and `dev-social-toolkit:make-video` at the sizes in those entries, with one visual for each angle. Save everything in `<platform>/ad/`. Google Search needs no image.
 - **Step 6, the check:** use the entry's name as KIND, such as `ad-image` or `search-headline`.
-- **Step 7, the hand-over:** walk me through each platform's setup sheet, and remind me to look at the ad preview and the budget before I publish.
+- **Step 8, the hand-over:** walk me through each platform's setup sheet, and remind me to look at the ad preview and the budget before I publish.
 
 Never sign in to an ad account, publish, change a live campaign, or spend money, even if a connected tool could do it.

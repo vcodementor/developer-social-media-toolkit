@@ -1,6 +1,6 @@
 ---
 description: Create content for any social media or blog platform I name, from a topic, an idea, a link, a file or a repo. It finds trends, writes a plan and script for my approval, then builds the files. I post them myself
-argument-hint: "<platforms> [blog|post|ad|story|script|image|carousel|animation|reel|video] <topic, idea, link or file>"
+argument-hint: "<platforms> [blog|post|ad|story|script|image|carousel|slides|animation|reel|video|audio] <topic, idea, link or file>"
 disable-model-invocation: true
 ---
 
@@ -8,9 +8,11 @@ You run the whole job from idea to finished files, by calling the skills below i
 
 Input: $ARGUMENTS. It can hold:
 
-- **Platforms:** one or more names, such as "LinkedIn and X". If missing, ask.
-- **Type:** what to make. If missing, choose what suits each platform and tell me: an article for a blog platform, a reel for TikTok, a video for YouTube, a carousel for Instagram, and a post for the rest. For a paid ad, also read `${CLAUDE_PLUGIN_ROOT}/commands/ads.md` and follow its rules.
-- **Source:** a topic, an idea, a link, a file, a repo or a draft. If missing, ask what it's about.
+- **Platforms:** one or more names, such as "LinkedIn and X".
+- **Type:** what to make: a blog, post, ad, story, script, image, carousel, slide deck, animation, reel, video or audio. If missing, suggest what suits each platform: an article for a blog platform, a reel for TikTok, a video for YouTube, a carousel for Instagram, and a post for the rest. For a paid ad, also read `${CLAUDE_PLUGIN_ROOT}/commands/ads.md` and follow its rules.
+- **Source:** a topic, an idea, a link, a file, a repo or a draft.
+
+Ask for whatever is missing among these three in one message.
 
 Some steps work better with other plugins, listed in `${CLAUDE_PLUGIN_ROOT}/tools.json`. Use one when its skill or tool is available to you now, and otherwise do the step without it. Don't stop the work to install anything: mention `/dev-social-toolkit:setup` once, at the end, if one would have helped. This flow's rules win over theirs: never post, never invent facts, and ask before anything with a `cost`.
 
@@ -20,7 +22,7 @@ Run `node "${CLAUDE_PLUGIN_ROOT}/scripts/brand.mjs"` from the folder I'm working
 
 ## 1. Find the idea
 
-If I gave only a topic name, such as "Docker" or "AI agents", use `dev-social-toolkit:find-trends`, show me its ideas, and wait for me to pick one. If I gave a specific idea, a link, a file or a draft, skip this step, unless I ask for trends, research or brainstorming.
+If I gave only a topic name, such as "Docker" or "AI agents", use `dev-social-toolkit:find-trends`, show me its ideas, up to 10, and wait for me to pick one. Then grill me on it until the point, the reader, the angle and the proof are clear: use the `grilling` skill if it's available, and otherwise ask your questions in one message. If I gave a specific idea, a link, a file or a draft, skip this step, unless I ask for trends, research or brainstorming.
 
 ## 2. Understand the source
 
@@ -42,6 +44,8 @@ If a platform can't take the type I asked for, such as a reel on Hacker News, sa
 
 ## 4. Plan and write, then ask me to approve
 
+First ask me, in one question, what I want for 3D, animation and creative style. Leave out what doesn't fit the type.
+
 If I ask you to grill me, or my idea is still vague, settle it with me first. Use the `grilling` skill if it's available, and otherwise ask me your questions in one message. Ask only about decisions that change the content: the point, the reader, the angle, the proof, the look and the format.
 
 For a series or a campaign with many pieces, use the `writing-plans` skill if it's available, only to split the work into small steps in the right order. Leave out its code, test and commit steps, and save the plan as step 5 says, not in its own folder.
@@ -55,11 +59,12 @@ Then write all the words, since they're quick to change and rendering isn't:
 | Blog or article | `dev-social-toolkit:write-blog` |
 | Post, thread, caption, or a story told in words | `dev-social-toolkit:write-post` |
 | Script for a reel, a video or an animation | `dev-social-toolkit:write-script` |
-| Words on an image, a carousel or an Instagram or Facebook story | `dev-social-toolkit:make-image`, its "Plan the slides" part |
+| Words on an image, a carousel, a slide deck or an Instagram or Facebook story | `dev-social-toolkit:make-image`, its "Plan the slides" part |
+| Words to be spoken in an audio file | `dev-social-toolkit:write-script` |
 
 Anything visual also gets a caption from `dev-social-toolkit:write-post`, and YouTube also gets a title.
 
-Check all of it with `dev-social-toolkit:check-writing`, and fix what it finds before I see it.
+Before I see it, check the words for marketing with the `copy-editing` or `social` skill, and blogs and YouTube text for search with `seo-content`, if they're available. Take a suggestion only if it stays true to the source and the voice. Then check all of it with `dev-social-toolkit:check-writing`, and fix what it finds.
 
 Show me the plan and each piece's score, then every piece in its own code block. Ask me to approve it, or say what to change. **Don't build anything until I approve.**
 
@@ -67,21 +72,26 @@ Show me the plan and each piece's score, then every piece in its own code block.
 
 First create this content's own folder as `${CLAUDE_PLUGIN_ROOT}/folders.md` says, and give its path to every skill below, so they all save in the right place. Save the approved plan as `source/plan.md`.
 
-- **Images, carousels, stories, covers and thumbnails:** `dev-social-toolkit:make-image`. Every article gets a cover and every YouTube video a thumbnail.
+- **Images, carousels, slide decks, stories, covers and thumbnails:** `dev-social-toolkit:make-image`. Every article gets a cover and every YouTube video a thumbnail.
 - **Reels, videos and animations:** `dev-social-toolkit:make-video`, with `dev-social-toolkit:make-voice` first if the plan has a voice.
+- **Audio:** `dev-social-toolkit:make-voice`, its "Audio only" part.
 - **Anything in 3D:** `dev-social-toolkit:make-3d`.
 - **Text:** `post.md` for posts and captions, `title.txt` for titles, and `article.md` for articles, in `<platform>/<type>/`. These files hold only what gets pasted. Scripts go in `source/script.md`.
 
 ## 6. Check
 
-Run this for every file, where KIND is the matching entry of the platform, such as `post`, `carousel`, `reel` or `cover`:
+Run this for every file that has a matching entry in the platform, where KIND is that entry, such as `post`, `carousel`, `reel` or `cover`:
 
 ```bash
 node "${CLAUDE_PLUGIN_ROOT}/scripts/check.mjs" PLATFORM KIND FILE...
 ```
 
-Fix every `FAIL` and check again. If a fix changes words I approved, show me the change. For a thread, save and check each post as its own file: `post-1.md`, `post-2.md`. For a platform that isn't in `platforms.json`, compare with the limits from step 3 by hand.
+For a thread, save and check each post as its own file: `post-1.md`, `post-2.md`. For a platform that isn't in `platforms.json`, compare with the limits from step 3 by hand. Also open each image, and a contact sheet of each video.
 
-## 7. Hand over
+## 7. Auto fix
+
+Fix everything step 6 found, without asking: each `FAIL`, and anything cut off, overlapping, hard to read or misspelled. Then check again, up to three rounds. Tell me what you fixed, and what is still wrong. If a fix changes words I approved, show me the change. A fix that costs money or credits still needs my yes.
+
+## 8. Hand over
 
 Check that every file is in the folder where it belongs and that none is missing. Then give me the content's folder and, for each platform, the path of every file and a short list of what to do there: what to upload, in what order, what to paste where, and the alt text for each image. Then ask whether to change anything. Say what you couldn't check, such as how a video sounds.

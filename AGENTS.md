@@ -4,8 +4,8 @@ This repo is a Claude Code plugin called `dev-social-toolkit`. It creates conten
 
 - **Never post.** Nothing here publishes, schedules or uploads, and nothing needs a posting key. Ask before changing that.
 - **Names:** a skill is `<verb>-<object>`, with `find` for research, `write` for words, `make` for rendered files and `check` for reviews. Its `name:` equals its folder's name. In Claude-facing text, write it as `dev-social-toolkit:<name>`; in Copilot-facing text, use its skill name.
-- **`commands/create.md`** only calls skills in order and asks for approvals. The work belongs in the skills, and each skill also works alone.
-- **`commands/auto.md`** runs `create.md` without the approvals. It holds only what differs, so change the steps in `create.md`.
+- **`commands/create.md`** only calls skills in order and asks for approvals. Its order: brand, idea (up to 10, then grilling), source, platforms, words (3D and style question, marketing, SEO and writing checks, approval), build, check, auto fix, hand over. The work belongs in the skills, and each skill also works alone.
+- **`commands/auto.md`** runs `create.md`, asking once at the start, or only about the brand with `no questions`. It holds only what differs, so change the steps in `create.md`.
 - **`commands/ads.md`** runs `create.md` for paid ads, and holds only what differs. It never publishes an ad, signs in to an ad account or spends money.
 - **Platform facts** live only in `platforms.json`. Skills read them from there and never repeat the numbers.
 - **Where files are saved** is described only in `folders.md`. A skill that saves files points there and says only which of its folders it uses.
