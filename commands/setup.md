@@ -37,21 +37,21 @@ Install commands, costs and what happens without each one are in `${CLAUDE_PLUGI
 
 | Name | Does | Can also use |
 |---|---|---|
-| `auto` | The whole job, without approvals | Everything below |
-| `create` | The whole job, with approvals. Say "grill me" to test the idea first | Everything below, `mattpocock-skills` and `superpowers` |
+| `auto` | The whole job, asking once at the start | Everything below |
+| `create` | The whole job, with grilling and approvals | Everything below, `mattpocock-skills` and `superpowers` |
 | `ads` | Paid ads for each platform, with a campaign setup sheet | Everything below |
 | `setup` | Checks and installs the tools | |
-| `make-brand` | Saves your colors, fonts and voice, and asks before each build which saved brand to use, or a new one | `ui-ux-pro-max`, `frontend-design`, `taste-skill`, `astryx`, `unslop` |
+| `make-brand` | Saves your colors, fonts, voice and story, and asks before each build which saved brand to use, or a new one | `ui-ux-pro-max`, `frontend-design`, `taste-skill`, `astryx`, `unslop` |
 | `find-trends` | Finds trends, researches a topic and brainstorms ideas | `last30days`, `superpowers`, `youtube-agent` |
 | `write-post` | Posts, threads and captions | `marketing-skills`, `youtube-agent` |
 | `write-ad` | Paid ads, with versions to test | `marketing-skills` |
 | `write-blog` | Articles and tutorials | `claude-seo`, `marketing-skills` |
 | `write-script` | Timed video scripts | `youtube-agent` |
 | `check-writing` | Scores how AI-written a text sounds | |
-| `make-image` | Images, carousels, covers and thumbnails | `ui-ux-pro-max`, `unslop`, `canva` |
+| `make-image` | Images, carousels, slide decks, covers and thumbnails | `ui-ux-pro-max`, `unslop`, `canva` |
 | `make-video` | Reels, videos and animations | `ffmpeg`, `hyperframes` |
 | `make-3d` | 3D images and animations | `blender`, `mcp-for-blender`, `poly-haven`, `hunyuan3d-2`, `mapanything`, `unirig`, `ffmpeg` |
-| `make-voice` | Voiceover and timed captions | `uv`, `elevenlabs` |
+| `make-voice` | Voiceover, audio files and timed captions | `uv`, `elevenlabs` |
 
 ### Plugins
 
@@ -85,7 +85,7 @@ Install commands, costs and what happens without each one are in `${CLAUDE_PLUGI
 |---|---|---|
 | Node.js 20 or newer | Running the scripts | Yes |
 | Google Chrome | Rendering images and video | Yes |
-| `playwright-core` and `three` | Controlling Chrome, and 3D scenes. Installed by `npm install` in the toolkit's folder | Yes |
+| `playwright-core`, `three` and `gsap` | Controlling Chrome, 3D scenes and animation. Installed by `npm install` in the toolkit's folder | Yes |
 | `ffmpeg` | Encoding and checking video | Yes |
 | Python 3.12 or newer | Running `last30days` | No |
 | `uv` | Running Whisper for captions. The first run downloads about 500 MB | No |

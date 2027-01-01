@@ -1,6 +1,6 @@
 # Developer Social Media Toolkit
 
-A toolkit for Anthropic Claude Code and GitHub Copilot that creates content for developers: blogs, posts, stories, scripts, images, carousels, animations, reels and videos. Name a topic and a platform: it finds what's trending, writes a plan and script, and builds the files once you approve. **You post them yourself.**
+A toolkit for Anthropic Claude Code and GitHub Copilot that creates content for developers: blogs, posts, stories, scripts, images, carousels, slide decks, animations, reels, videos and audio. Name a topic and a platform: it finds what's trending, writes a plan and script, and builds the files once you approve. **You post them yourself.**
 
 ## Set up Claude Code
 
@@ -55,7 +55,7 @@ Then type `/` in Copilot Chat or Copilot CLI and choose a command:
 /check-writing ./post.md
 ```
 
-`/create-auto` works without approvals, `/create-content` asks you to approve the words, and `/show-tools` lists the optional tools. Every skill in the [table below](#skills) is a command too, and Copilot also picks one when you ask in plain words.
+`/create-auto` asks once and then works without approvals, `/create-content` asks you to approve the words, and `/show-tools` lists the optional tools. Every skill in the [table below](#skills) is a command too, and Copilot also picks one when you ask in plain words.
 
 Copilot skills rely on the repository being the current workspace so its scripts, templates and platform data are available. Your brand comes from `~/.dev-social-toolkit/brand/`, the same as in Claude Code. Run `/make-brand` to set it.
 
@@ -67,13 +67,14 @@ Copilot skills rely on the repository being the current workspace so its scripts
 /dev-social-toolkit:create Instagram carousel from https://example.com/my-article
 /dev-social-toolkit:create DEV and Medium blog from ./notes.md
 /dev-social-toolkit:create TikTok reel explaining JWT in 30 seconds
-/dev-social-toolkit:create LinkedIn post about code reviews, grill me first
+/dev-social-toolkit:create LinkedIn slides about code reviews
 ```
 
-1. From a topic name, it finds trends with links and numbers. **You pick an idea.** With your own idea, link or file, it skips this.
-2. It writes the plan, the script and all the words. **You approve them.**
-3. It builds the images and videos, and checks them against the platform's limits.
-4. You get one folder for that content, with what to upload and paste where.
+1. It asks which brand to use, and for anything missing: topic, platform, type or language.
+2. From a topic name, it shows up to 10 ideas with links and numbers. **You pick one**, and it grills you on it. With your own idea, link or file, it skips this.
+3. It asks about 3D, animation and style, then writes the plan, the script and all the words. **You approve them.**
+4. It builds the files, checks them against the platform's limits and fixes what it finds.
+5. You get one folder for that content, with what to upload and paste where.
 
 ### Your files
 
@@ -95,7 +96,7 @@ Only the folders a piece needs are created. See [`folders.md`](folders.md) for t
 /dev-social-toolkit:auto LinkedIn carousel from ./notes.md
 ```
 
-One command does everything: it picks the idea, the platforms and the skills and plugins you have, then writes, builds and checks the files without asking for approval. It never posts, installs anything, or spends credits you didn't agree to. Read the result before you post it, or use `/dev-social-toolkit:create` to approve each step.
+It asks once, in one message: the language, the brand, which of up to 10 ideas, and what you want for 3D, animation and style. Then it writes, builds, checks and fixes the files without asking for approval. Add `no questions` and it picks the idea and style itself, and asks only about the brand. It never posts, installs anything, or spends credits you didn't agree to. Read the result before you post it, or use `/dev-social-toolkit:create` to approve each step.
 
 ### Paid ads
 
@@ -114,17 +115,17 @@ Each one also works alone, such as `/dev-social-toolkit:make-image` in Claude Co
 
 | Skill | Makes |
 |---|---|
-| `make-brand` | Your brand's colors in a dark and a light look, fonts, logo and voice, saved under a name. Before each build you choose the previous brand, another one or a new one |
+| `make-brand` | Your brand's colors in a dark and a light look, fonts, logo, voice, story and chat language, saved under a name. Before each build you choose the previous brand, another one or a new one |
 | `find-trends` | Trends, research and brainstormed angles on a topic, from Hacker News, DEV, GitHub and the web, plus Reddit, X and more with last30days |
 | `write-post` | Posts, threads, captions and short written stories |
 | `write-ad` | Paid ads with versions to test, and a campaign setup sheet |
 | `write-blog` | Articles and tutorials in Markdown |
 | `write-script` | Timed scripts for reels, videos and animations |
 | `check-writing` | A 0 to 100 score of how AI-written a text sounds, with the lines to fix |
-| `make-image` | Images, carousels, story slides, covers and thumbnails |
+| `make-image` | Images, carousels, slide decks, story slides, covers and thumbnails |
 | `make-video` | Animations, reels and videos |
 | `make-3d` | 3D images and animations with three.js or Blender |
-| `make-voice` | A voiceover, yours or AI, with timed captions from Whisper |
+| `make-voice` | A voiceover or audio file, yours or AI, with timed captions from Whisper |
 
 ## Platforms
 
@@ -159,7 +160,7 @@ The toolkit works without these, and uses each one when you have it. `/dev-socia
 | [Canva](https://www.canva.com) | Designs you can keep editing |
 | [UniRig](https://github.com/VAST-AI-Research/UniRig) | Automatic 3D skeletons. Needs an NVIDIA GPU, so not on a Mac |
 
-three.js comes with `npm install`.
+three.js and [GSAP](https://gsap.com) come with `npm install`. GSAP has its own [license](https://gsap.com/standard-license).
 
 ## MCP servers and keys
 
