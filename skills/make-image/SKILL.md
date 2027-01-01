@@ -1,6 +1,6 @@
 ---
 name: make-image
-description: Design social media images, carousels, Instagram and Facebook story slides, blog covers and YouTube thumbnails as PNG (and PDF for LinkedIn carousels), at the exact size a platform needs. Use when the user wants an image, banner, carousel, cover, thumbnail or story slide.
+description: Design social media images, carousels, Instagram and Facebook story slides, blog covers, YouTube thumbnails and slide decks as PNG (and PDF for decks and LinkedIn carousels), at the exact size a platform needs. Use when the user wants an image, banner, carousel, cover, thumbnail, story slide or slides.
 ---
 
 # Make an image
@@ -18,6 +18,7 @@ Write the words of every slide and get them approved before you design.
 - **Single image, cover or thumbnail:** one message, in 8 words or fewer. A thumbnail has 4 or fewer, and doesn't repeat the title.
 - **Carousel:** slide 1 is the hook, each slide after it makes one point in 30 words or fewer, and the last is the takeaway. Use as many slides as there are points, usually 5 to 8.
 - **Story:** 1 to 4 slides, each understood in 3 seconds. Keep the top 14% and the bottom 20% free of text, since the app covers them. Leave room for a link sticker if there's a link.
+- **Slide deck:** a title slide, then one point per slide, and the takeaway last.
 
 ## Design
 
@@ -37,7 +38,7 @@ If they're available, use `ui-ux-pro-max` to compare palettes, font pairs and la
 node "${CLAUDE_PLUGIN_ROOT}/scripts/render.mjs" image IN.html OUT_FOLDER --size 1080x1350
 ```
 
-Each `.slide` becomes `01.png`, `02.png` and so on. For a LinkedIn carousel, add `--pdf OUT_FOLDER/carousel.pdf`. If it says playwright-core is missing, run the command it prints.
+Each `.slide` becomes `01.png`, `02.png` and so on. For a LinkedIn carousel, add `--pdf OUT_FOLDER/carousel.pdf`. For a slide deck, use `--size 1920x1080 --pdf OUT_FOLDER/slides.pdf` in `<platform>/slides/`, unless the platform's entry gives a document size. If it says playwright-core is missing, run the command it prints.
 
 Add `--theme dark` or `--theme light` when the user asks for that look. Without it, the brand's default is used. For both, render twice, into `<type>-dark/` and `<type>-light/`, and check each one. Use the logo that suits the background.
 

@@ -1,6 +1,6 @@
 ---
 name: make-voice
-description: Get the voiceover for a reel or video, from the user's own recording or an AI voice, and turn it into timed captions. Use when a video needs a voice, narration, captions or subtitles.
+description: Get the voiceover for a reel or video, from the user's own recording or an AI voice, and turn it into timed captions, or save it as an audio-only MP3. Use when a video needs a voice, narration, captions or subtitles, or the user wants audio.
 ---
 
 # Make a voice
@@ -12,6 +12,16 @@ Start from an approved script. Ask the user once which one they want:
 - **No voice:** the on-screen text carries it.
 
 If no voice tool is connected, say so, and suggest `/dev-social-toolkit:setup`.
+
+## Audio only
+
+When the audio is the finished piece, offer only their own recording or an AI voice, since "No voice" leaves nothing to make. Save it as an MP3:
+
+```bash
+ffmpeg -i VOICE OUT_FOLDER/audio.mp3
+```
+
+It goes in `<platform>/audio/`. Make captions only if the user wants them.
 
 ## Captions and timing
 
