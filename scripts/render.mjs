@@ -2,15 +2,17 @@
 // Renders an HTML page to PNG slides, a PDF carousel, or an MP4, using the installed Google Chrome.
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { mkdir } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
+import { brandFile } from './brand.mjs';
 
 const USAGE = `Usage:
   render.mjs image IN.html OUT_FOLDER --size 1080x1350 [--pdf OUT.pdf]
   render.mjs video IN.html OUT.mp4 --size 1080x1920 --seconds 20 [--fps 30] [--audio voice.m4a]
+Add --theme dark or --theme light to choose the brand's look. Without it, the brand's default is used.
 Add --local-files when the page itself loads files from disk, such as a 3D model.`;
 
 function fail(message) {
@@ -28,6 +30,7 @@ try {
       seconds: { type: 'string' },
       fps: { type: 'string', default: '30' },
       audio: { type: 'string' },
+      theme: { type: 'string' },
       'local-files': { type: 'boolean', default: false },
     },
   });
@@ -39,12 +42,13 @@ const [width, height] = (/^(\d+)x(\d+)$/.exec(values.size ?? '') ?? []).slice(1)
 const seconds = Number(values.seconds);
 const fps = Number(values.fps);
 if (!['image', 'video'].includes(mode) || !input || !output || !width || !height) fail(USAGE);
+if (values.theme && !['dark', 'light'].includes(values.theme)) fail(USAGE);
 if (mode === 'video' && !(seconds > 0 && fps > 0)) fail(USAGE);
 if (mode === 'video' && (width % 2 || height % 2)) fail('A video needs an even width and height.');
 
-// A brand folder where you work wins over the toolkit's own.
-const ownStyle = resolve('brand/style.css');
-const brandStyle = existsSync(ownStyle) ? ownStyle : resolve(import.meta.dirname, '../brand/style.css');
+const brandStyle = brandFile('style.css');
+const brandCss = readFileSync(brandStyle, 'utf8');
+if (values.theme && !brandCss.includes(`[data-theme="${values.theme}"]`)) fail(`${brandStyle} has no ${values.theme} look. Add it with make-brand.`);
 
 const { chromium } = await import('playwright-core').catch(() =>
   fail(`playwright-core is missing. Run: npm install --prefix "${resolve(import.meta.dirname, '..')}"`));
@@ -58,15 +62,16 @@ try {
   const page = await browser.newPage({ viewport: { width, height } });
   page.on('pageerror', (error) => { throw error; });
   // The brand styles go first, so the page's own scripts can read them and its styles can override them.
-  await page.addInitScript((css) => {
+  await page.addInitScript(({ css, theme }) => {
     new MutationObserver((_, observer) => {
       if (!document.head) return;
       observer.disconnect();
+      if (theme) document.documentElement.dataset.theme = theme;
       const style = document.createElement('style');
       style.textContent = css;
       document.head.prepend(style);
     }).observe(document, { childList: true, subtree: true });
-  }, readFileSync(brandStyle, 'utf8'));
+  }, { css: brandCss, theme: values.theme });
   // Chrome blocks modules from disk, so three.js is answered from node_modules under a made-up address.
   const threeFolder = resolve(import.meta.dirname, '../node_modules/three');
   await page.route('https://toolkit.local/three/**', (route) => route.fulfill({

@@ -7,9 +7,9 @@ description: Write a social media post, thread, caption or short written story f
 
 Write text that a developer would stop for, and that reads as one person wrote it. Don't post anything.
 
-Read the platform's `style` and limits in `${CLAUDE_PLUGIN_ROOT}/platforms.json`, and the voice in `brand/voice.md` from the working folder, or `${CLAUDE_PLUGIN_ROOT}/brand/voice.md`.
+Read the platform's `style` and limits in `${CLAUDE_PLUGIN_ROOT}/platforms.json`, and the voice in the `Voice:` file that `brand.mjs` prints.
 
-**Brand first:** run `node "${CLAUDE_PLUGIN_ROOT}/scripts/brand.mjs"` from the user's working folder, unless the brand was already checked in this conversation. If it says `NOT SET UP`, use `make-brand` before you start. Then follow the brand in everything you make.
+**Brand first:** run `node "${CLAUDE_PLUGIN_ROOT}/scripts/brand.mjs"` from the user's working folder, unless the brand was already checked in this conversation. If it says `NOT SET UP`, use `make-brand` before you start. Then follow the files it prints, `Look:` and `Voice:`, in everything you make.
 
 ## Write
 
@@ -27,7 +27,7 @@ For several platforms, write each from the point up. Don't trim one text to fit 
 ## Other skills, when available
 
 - **`social`** or **`copywriting`** for more hooks to choose from, and **`copy-editing`** for a last pass.
-- **YouTube:** `yt-package` for the title and thumbnail words together, `yt-seo` for the description, and `yt-chapters` for chapters. They look for a voice file of their own: give them `brand/voice.md` instead.
+- **YouTube:** `yt-package` for the title and thumbnail words together, `yt-seo` for the description, and `yt-chapters` for chapters. They look for a voice file of their own: give them the brand's `voice.md` instead.
 
 Keep only what is true and sounds like the user.
 

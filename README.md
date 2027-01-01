@@ -13,8 +13,6 @@ npm install
 claude --plugin-dir .
 ```
 
-The first time you create something, it asks about your brand: name, colors, font and voice. It saves the answers, and everything you make follows them. To set or change it at any time, run `/dev-social-toolkit:make-brand`.
-
 To have it in every folder, install it:
 
 ```bash
@@ -22,9 +20,21 @@ claude plugin marketplace add vcodementor/developer-social-media-toolkit
 claude plugin install dev-social-toolkit@dev-social-toolkit
 ```
 
-An installed plugin is a copy. Your brand is saved in a `brand/` folder where you work, which wins over the toolkit's, so each project can have its own.
-
 Then run `/dev-social-toolkit:setup` to see which [optional tools](#optional-tools) you have.
+
+## Create your brand first
+
+The toolkit comes without a brand, so everyone makes their own. Do this once, before your first content:
+
+```txt
+/dev-social-toolkit:make-brand
+```
+
+In Copilot, use `/make-brand`. Attach your logo or give your website, and it takes the colors from there. It asks for your name, colors, font and voice, makes a dark and a light look, and shows you a sample of both before it saves them.
+
+If you skip this, it asks you before it makes your first post, image or video. After that, everything follows your brand. Say "light", "dark" or "both" when you ask for an image or a video.
+
+Your brand is saved on your computer in `~/.dev-social-toolkit/brand/`, not in this repository. It works in every folder, and updates don't change it. To change it, run the command again. For a client or a product with a different look, ask for a brand "only for this project": it's saved in `brand/` where you work, and wins there.
 
 ## Use with GitHub Copilot
 
@@ -47,7 +57,7 @@ Then type `/` in Copilot Chat or Copilot CLI and choose a command:
 
 `/create-auto` works without approvals, `/create-content` asks you to approve the words, and `/show-tools` lists the optional tools. Every skill in the [table below](#skills) is a command too, and Copilot also picks one when you ask in plain words.
 
-Copilot skills rely on the repository being the current workspace so its scripts, templates and platform data are available. Copilot reads `brand/voice.md` and `brand/style.css` from this repository; edit them to set your defaults.
+Copilot skills rely on the repository being the current workspace so its scripts, templates and platform data are available. Your brand comes from `~/.dev-social-toolkit/brand/`, the same as in Claude Code. Run `/make-brand` to set it.
 
 ## Use
 
@@ -57,6 +67,7 @@ Copilot skills rely on the repository being the current workspace so its scripts
 /dev-social-toolkit:create Instagram carousel from https://example.com/my-article
 /dev-social-toolkit:create DEV and Medium blog from ./notes.md
 /dev-social-toolkit:create TikTok reel explaining JWT in 30 seconds
+/dev-social-toolkit:create LinkedIn post about code reviews, grill me first
 ```
 
 1. From a topic name, it finds trends with links and numbers. **You pick an idea.** With your own idea, link or file, it skips this.
@@ -86,15 +97,27 @@ Only the folders a piece needs are created. See [`folders.md`](folders.md) for t
 
 One command does everything: it picks the idea, the platforms and the skills and plugins you have, then writes, builds and checks the files without asking for approval. It never posts, installs anything, or spends credits you didn't agree to. Read the result before you post it, or use `/dev-social-toolkit:create` to approve each step.
 
+### Paid ads
+
+```txt
+/dev-social-toolkit:ads Meta and Google for https://example.com/my-course
+/dev-social-toolkit:ads all platforms for my VS Code extension, 10 dollars a day
+```
+
+It writes three versions to test for each platform, and builds the images and videos once you approve. It also gives you a campaign setup sheet to follow in each ads manager. In Copilot, use `/create-ads`. **You publish the ads and set the budget yourself.**
+
+Ad limits are included for Google Ads, YouTube, Facebook, Instagram, LinkedIn, X, TikTok, Reddit and Pinterest.
+
 ## Skills
 
 Each one also works alone, such as `/dev-social-toolkit:make-image` in Claude Code or `/make-image` in Copilot, or when you ask in plain words.
 
 | Skill | Makes |
 |---|---|
-| `make-brand` | Your brand's colors, fonts, logo and voice, asked once and used everywhere |
-| `find-trends` | Trending angles on a topic, from Hacker News, DEV, GitHub and the web |
+| `make-brand` | Your brand's colors in a dark and a light look, fonts, logo and voice, asked once and used everywhere |
+| `find-trends` | Trends, research and brainstormed angles on a topic, from Hacker News, DEV, GitHub and the web, plus Reddit, X and more with last30days |
 | `write-post` | Posts, threads, captions and short written stories |
+| `write-ad` | Paid ads with versions to test, and a campaign setup sheet |
 | `write-blog` | Articles and tutorials in Markdown |
 | `write-script` | Timed scripts for reels, videos and animations |
 | `check-writing` | A 0 to 100 score of how AI-written a text sounds, with the lines to fix |
@@ -105,7 +128,7 @@ Each one also works alone, such as `/dev-social-toolkit:make-image` in Claude Co
 
 ## Platforms
 
-LinkedIn, X, Instagram, Facebook, Threads, Bluesky, Mastodon, TikTok, YouTube, Pinterest, Reddit, Hacker News, DEV, Medium and Hashnode are in [`platforms.json`](platforms.json), with their limits and sizes. For any other platform you name, your assistant looks up its official limits and shows you the source.
+LinkedIn, X, Instagram, Facebook, Threads, Bluesky, Mastodon, TikTok, YouTube, Pinterest, Reddit, Hacker News, DEV, Medium, Hashnode and Google Ads are in [`platforms.json`](platforms.json), with their limits and sizes. For any other platform you name, your assistant looks up its official limits and shows you the source.
 
 Platforms change their limits often, and some depend on your account. If one rejects a file, correct its number in `platforms.json`.
 
@@ -115,9 +138,12 @@ The toolkit works without these, and uses each one when you have it. `/dev-socia
 
 | Tool | Adds |
 |---|---|
+| [last30days](https://github.com/mvanhorn/last30days-skill) | Trends, research and brainstorming from Reddit, X, YouTube, TikTok and more. Needs Python 3.12. Free without keys, and optional keys can spend credits |
+| [Superpowers](https://github.com/obra/superpowers) | Brainstorming an idea with you, and planning a series or campaign |
+| [Matt Pocock's skills](https://github.com/mattpocock/skills) | "Grill me": questions that test your idea or plan first |
 | [YouTube agent](https://github.com/Jakeschincariol/youtube-agent-skill) | Hooks, titles, thumbnails, chapters and Shorts for YouTube |
 | [Claude SEO](https://github.com/AgriciDaniel/claude-seo) | Search words, article briefs and content checks |
-| [Marketing skills](https://github.com/coreyhaines31/marketingskills) | Hooks, content ideas and copy editing |
+| [Marketing skills](https://github.com/coreyhaines31/marketingskills) | Hooks, content ideas, copy editing and ad ideas |
 | [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Palettes, font pairs and layouts |
 | [Unslop](https://github.com/heydamir/unslop) | Images that don't look AI-made |
 | [HyperFrames](https://github.com/heygen-com/hyperframes) | Videos with recorded footage, music and motion blocks |
@@ -138,10 +164,10 @@ None are required. To start from a private document, such as a Notion page, use 
 
 ## Limits
 
-- It doesn't post, schedule or upload.
+- It doesn't post, schedule or upload, and it doesn't publish ads or spend money.
 - Recorded footage needs HyperFrames, and an AI voice needs ElevenLabs.
 - The AI score counts habits of AI writing in English. It can't prove who wrote a text, and other detectors may disagree.
-- Trends come from public pages, so they show what developers discuss, not what each platform's own algorithm promotes.
+- Trends come from public pages, and from any source you turn on in last30days, so they show what developers discuss, not what each platform's own algorithm promotes.
 
 ## Develop
 

@@ -9,6 +9,7 @@ Edit this file so the content sounds like you. Leave a line empty if it doesn't 
 - **Topics I know first-hand:**
 - **Language:**
 - **Logo:**
+- **Logo for light backgrounds:**
 
 ## How I sound
 

@@ -17,6 +17,8 @@ Before each step, look through the skills and connected tools you have now, incl
 - **No platform:** choose the one or two that suit the topic best.
 - **No type:** use the defaults in `create.md`.
 - **Only a topic:** find trends, and take the idea with the best proof that needs nothing from me.
+- **`last30days`:** run it with `--agent`. If it asks to be set up, choose Skip, so it uses only its free sources without my browser cookies. If it has a paid key saved, leave it out unless my input agrees to the cost.
+- **Brainstorming, grilling and planning skills:** don't use the ones that ask me questions. Choose the angle yourself.
 - **Plan, outline, script and words:** don't wait for approval. Check them yourself against the source, the voice and the platform's limits, fix what's weak, then build.
 - **A missing fact or personal story:** leave it out, and write from what you can link to. Never invent one.
 - **Voice:** use my recording if I gave one. Otherwise make the video silent, with the text on screen.
@@ -25,7 +27,7 @@ Before each step, look through the skills and connected tools you have now, incl
 
 ## Still stop for
 
-- **No brand yet:** ask me the `make-brand` questions, once. After I answer, save the brand without waiting for a yes, and show me the sample at the end. When the brand is ready, never ask about it.
+- **No brand yet:** ask me the `make-brand` questions, once. After I answer, save the brand without waiting for a yes, and show me the sample at the end. When the brand is ready, never ask about it: if only its dark or light look is missing, add that one and show me the sample at the end.
 - **No source at all:** ask what it's about.
 - **Money or credits:** take the free way and don't ask. Use a paid tool only if my input names it and agrees to the cost.
 - **Posting, uploading, scheduling, or changing or deleting my existing work:** never do these.

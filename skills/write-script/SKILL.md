@@ -7,9 +7,9 @@ description: Write a timed script for a reel, short, video or animation, with th
 
 Write a script that someone can record from, and that `make-video` can turn into scenes.
 
-Read the platform's `style` and `maxSeconds` in `${CLAUDE_PLUGIN_ROOT}/platforms.json`, and the voice in `brand/voice.md` from the working folder, or `${CLAUDE_PLUGIN_ROOT}/brand/voice.md`.
+Read the platform's `style` and `maxSeconds` in `${CLAUDE_PLUGIN_ROOT}/platforms.json`, and the voice in the `Voice:` file that `brand.mjs` prints.
 
-**Brand first:** run `node "${CLAUDE_PLUGIN_ROOT}/scripts/brand.mjs"` from the user's working folder, unless the brand was already checked in this conversation. If it says `NOT SET UP`, use `make-brand` before you start. Then follow the brand in everything you make.
+**Brand first:** run `node "${CLAUDE_PLUGIN_ROOT}/scripts/brand.mjs"` from the user's working folder, unless the brand was already checked in this conversation. If it says `NOT SET UP`, use `make-brand` before you start. Then follow the files it prints, `Look:` and `Voice:`, in everything you make.
 
 ## Length
 
@@ -23,7 +23,7 @@ If the user gives none: 20 to 40 seconds for a reel or short, 5 to 15 seconds fo
 
 It must make sense without sound, since many people watch muted: the on-screen text carries the point by itself, in 8 words or fewer per scene. Don't put the whole voiceover on screen.
 
-For YouTube, if `yt-script` is available, use it to write and score several hooks, and keep the best. Its score is a hint, not a promise. For Shorts from a long video, use `yt-shorts` with the transcript. Give these skills `brand/voice.md` as the voice file.
+For YouTube, if `yt-script` is available, use it to write and score several hooks, and keep the best. Its score is a hint, not a promise. For Shorts from a long video, use `yt-shorts` with the transcript. Give these skills the brand's `voice.md` as the voice file.
 
 ## Save
 

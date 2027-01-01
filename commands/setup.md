@@ -11,7 +11,7 @@ node "${CLAUDE_PLUGIN_ROOT}/scripts/tools.mjs"
 
 It can't check the ones marked "by hand". For those, look at whether you have a matching connected tool or skill now.
 
-For everything that isn't ready, tell me what I'd gain, what happens without it, and its `cost` from `${CLAUDE_PLUGIN_ROOT}/tools.json` if it has one. Of these, only ffmpeg is required. The script doesn't check Node.js, Google Chrome or the npm packages, so check those yourself.
+For everything that isn't ready, tell me what I'd gain, what happens without it, and its `cost` from `${CLAUDE_PLUGIN_ROOT}/tools.json` if it has one. Of these, only ffmpeg is required. The script doesn't check Node.js, Google Chrome or the npm packages, so check those yourself. Before installing `last30days`, also check for Python 3.12 or newer, and tell me that it adds a hook that saves its reports after each answer.
 
 Ask me which to install. These are other people's plugins and run with my permissions, so install only the ones I name, with the commands shown, one at a time. Never ask for a key or password in the chat: give me the sign-in step to do myself.
 
@@ -23,7 +23,7 @@ If I ask what the toolkit uses, show me the lists below.
 
 ## Brand
 
-Also run `node "${CLAUDE_PLUGIN_ROOT}/scripts/brand.mjs"` and tell me whether my brand is set up. If it isn't, offer to do it now with `dev-social-toolkit:make-brand`.
+Also run `node "${CLAUDE_PLUGIN_ROOT}/scripts/brand.mjs"` and tell me whether my brand is set up. If it isn't, offer to do it now with `dev-social-toolkit:make-brand`. If it is, tell me whether it's this project's brand or mine for every folder, from the path it prints.
 
 ## Where files are saved
 
@@ -38,11 +38,13 @@ Install commands, costs and what happens without each one are in `${CLAUDE_PLUGI
 | Name | Does | Can also use |
 |---|---|---|
 | `auto` | The whole job, without approvals | Everything below |
-| `create` | The whole job, with approvals | Everything below |
+| `create` | The whole job, with approvals. Say "grill me" to test the idea first | Everything below, `mattpocock-skills` and `superpowers` |
+| `ads` | Paid ads for each platform, with a campaign setup sheet | Everything below |
 | `setup` | Checks and installs the tools | |
 | `make-brand` | Asks about your brand once, and saves its colors, fonts and voice | |
-| `find-trends` | Finds trending ideas | `youtube-agent` |
+| `find-trends` | Finds trends, researches a topic and brainstorms ideas | `last30days`, `superpowers`, `youtube-agent` |
 | `write-post` | Posts, threads and captions | `marketing-skills`, `youtube-agent` |
+| `write-ad` | Paid ads, with versions to test | `marketing-skills` |
 | `write-blog` | Articles and tutorials | `claude-seo`, `marketing-skills` |
 | `write-script` | Timed video scripts | `youtube-agent` |
 | `check-writing` | Scores how AI-written a text sounds | |
@@ -55,9 +57,12 @@ Install commands, costs and what happens without each one are in `${CLAUDE_PLUGI
 
 | Plugin | Skills it adds |
 |---|---|
+| `last30days` | `last30days` |
+| `superpowers` | `brainstorming`, `writing-plans` |
+| `mattpocock-skills` | `grilling` |
 | `youtube-agent` | `yt-viral`, `yt-script`, `yt-package`, `yt-seo`, `yt-chapters`, `yt-shorts`, `yt-retention` |
 | `claude-seo` | `seo-content-brief`, `seo-content`, `seo-geo` |
-| `marketing-skills` | `social`, `content-strategy`, `copywriting`, `copy-editing` |
+| `marketing-skills` | `social`, `content-strategy`, `copywriting`, `copy-editing`, `ad-creative`, `ads` |
 | `ui-ux-pro-max` | `ui-ux-pro-max`, `banner-design` |
 | `unslop` | `unslop` |
 | `hyperframes` | `hyperframes`, `media-use`, `hyperframes-registry` |
@@ -79,6 +84,7 @@ Install commands, costs and what happens without each one are in `${CLAUDE_PLUGI
 | Google Chrome | Rendering images and video | Yes |
 | `playwright-core` and `three` | Controlling Chrome, and 3D scenes. Installed by `npm install` in the toolkit's folder | Yes |
 | `ffmpeg` | Encoding and checking video | Yes |
+| Python 3.12 or newer | Running `last30days` | No |
 | `uv` | Running Whisper for captions. The first run downloads about 500 MB | No |
 | `blender` | Realistic 3D | No |
 | `poly-haven` | Free 3D models, textures and lighting. A website, so there's nothing to install | No |

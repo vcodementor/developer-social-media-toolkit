@@ -9,7 +9,7 @@ You design in HTML, and a script renders it to exact-size files.
 
 Take the sizes from the platform's entry in `${CLAUDE_PLUGIN_ROOT}/platforms.json`. Use the first one unless the content suits another.
 
-**Brand first:** run `node "${CLAUDE_PLUGIN_ROOT}/scripts/brand.mjs"` from the user's working folder, unless the brand was already checked in this conversation. If it says `NOT SET UP`, use `make-brand` before you start. Then follow the brand in everything you make.
+**Brand first:** run `node "${CLAUDE_PLUGIN_ROOT}/scripts/brand.mjs"` from the user's working folder, unless the brand was already checked in this conversation. If it says `NOT SET UP`, use `make-brand` before you start. Then follow the files it prints, `Look:` and `Voice:`, in everything you make.
 
 ## Plan the slides
 
@@ -23,7 +23,7 @@ Write the words of every slide and get them approved before you design.
 
 1. Copy `${CLAUDE_PLUGIN_ROOT}/templates/image.html` to the content's `source/` folder and edit the copy. It shows how the parts work. It isn't a layout to fill in.
 2. Choose a visual idea from the subject itself: the real code, the error, a diagram of the flow, a before and after, a chart of real numbers. Don't decorate with gradients, glows, blobs or stock icons.
-3. Colors and fonts come from `brand/style.css`, which the renderer adds by itself. Use its variables, such as `var(--accent)`, and no other colors or fonts, except inside the user's own pictures. Follow "How it looks" in `brand/voice.md`, and use the logo named there when the design has room for one.
+3. Colors and fonts come from the brand's `style.css`, which the renderer adds by itself. Use its variables, such as `var(--accent)`, and no other colors or fonts, except inside the user's own pictures. Follow "How it looks" in the brand's `voice.md`, including any extra colors it describes, and use the logo named there, which sits in the same folder, when the design has room for one.
 4. Size everything in `vmin`, so it works at any size. Body text is at least 3.5vmin and code at least 3vmin, to be readable on a phone.
 5. Use the user's photos, logos and screenshots by absolute path. Never draw a fake screenshot, fake logo or fake testimonial. Don't alter how a real person looks.
 
@@ -39,7 +39,9 @@ node "${CLAUDE_PLUGIN_ROOT}/scripts/render.mjs" image IN.html OUT_FOLDER --size 
 
 Each `.slide` becomes `01.png`, `02.png` and so on. For a LinkedIn carousel, add `--pdf OUT_FOLDER/carousel.pdf`. If it says playwright-core is missing, run the command it prints.
 
-Run it from the user's working folder, so that their own `brand/style.css` is used when they have one.
+Add `--theme dark` or `--theme light` when the user asks for that look. Without it, the brand's default is used. For both, render twice, into `<type>-dark/` and `<type>-light/`, and check each one. Use the logo that suits the background.
+
+Run it from the user's working folder, so that a project's own brand is used when it has one.
 
 ## Look at it
 

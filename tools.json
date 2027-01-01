@@ -11,6 +11,29 @@
     "install": ["brew install uv"],
     "without": "No automatic captions or word timings"
   },
+  "last30days": {
+    "for": "Trends, research and brainstorming from what people said in the last 30 days on Reddit, X, YouTube, TikTok, Hacker News, GitHub and more",
+    "plugin": "last30days@last30days-skill",
+    "skills": ["last30days"],
+    "install": ["claude plugin marketplace add mvanhorn/last30days-skill", "claude plugin install last30days@last30days-skill"],
+    "then": "Needs Python 3.12 or newer. Its first run asks which sources to turn on: say no to browser cookies and paid keys if you don't want them. It saves its reports in ~/Documents/Last30Days",
+    "cost": "Free without keys. Optional keys, such as ScrapeCreators for TikTok and Instagram or treg for LinkedIn, can spend credits",
+    "without": "find-trends reads Hacker News, DEV, GitHub and the web"
+  },
+  "superpowers": {
+    "for": "Brainstorming an idea with you, and planning a series or campaign",
+    "plugin": "superpowers@claude-plugins-official",
+    "skills": ["brainstorming", "writing-plans"],
+    "install": ["claude plugin marketplace add anthropics/claude-plugins-official", "claude plugin install superpowers@claude-plugins-official"],
+    "without": "find-trends brainstorms, and create writes the plan, by themselves"
+  },
+  "mattpocock-skills": {
+    "for": "Grilling you: questions that test an idea or a plan before anything is built",
+    "plugin": "mattpocock-skills@claude-plugins-official",
+    "skills": ["grilling"],
+    "install": ["claude plugin marketplace add anthropics/claude-plugins-official", "claude plugin install mattpocock-skills@claude-plugins-official"],
+    "without": "create asks its own short questions"
+  },
   "youtube-agent": {
     "for": "YouTube trends, hooks, titles with thumbnails, descriptions, chapters, and Shorts found in a long video",
     "plugin": "youtube-agent@youtube-agent-skill",
@@ -26,18 +49,18 @@
     "without": "write-blog chooses search words alone"
   },
   "marketing-skills": {
-    "for": "Hooks, content ideas, and editing copy",
+    "for": "Hooks, content ideas, editing copy, and ad ideas",
     "plugin": "marketing-skills@marketingskills",
-    "skills": ["social", "content-strategy", "copywriting", "copy-editing"],
+    "skills": ["social", "content-strategy", "copywriting", "copy-editing", "ad-creative", "ads"],
     "install": ["claude plugin marketplace add coreyhaines31/marketingskills", "claude plugin install marketing-skills@marketingskills"],
-    "without": "write-post does it alone"
+    "without": "write-post and write-ad do it alone"
   },
   "ui-ux-pro-max": {
     "for": "Color palettes, font pairs, and layout styles for images",
     "plugin": "ui-ux-pro-max@ui-ux-pro-max-skill",
     "skills": ["ui-ux-pro-max", "banner-design"],
     "install": ["claude plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill", "claude plugin install ui-ux-pro-max@ui-ux-pro-max-skill"],
-    "without": "make-image uses brand/style.css alone"
+    "without": "make-image uses the brand's style.css alone"
   },
   "unslop": {
     "for": "Removing the AI-made look from images and video frames",

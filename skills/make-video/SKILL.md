@@ -12,7 +12,7 @@ You animate an HTML page, and a script renders it frame by frame to MP4. It suit
 
 Start from an approved script. If there is none, use the `write-script` skill first. Take the size and the longest length from the platform's `reel`, `story` or `video` entry in `${CLAUDE_PLUGIN_ROOT}/platforms.json`.
 
-**Brand first:** run `node "${CLAUDE_PLUGIN_ROOT}/scripts/brand.mjs"` from the user's working folder, unless the brand was already checked in this conversation. If it says `NOT SET UP`, use `make-brand` before you start. Then follow the brand in everything you make.
+**Brand first:** run `node "${CLAUDE_PLUGIN_ROOT}/scripts/brand.mjs"` from the user's working folder, unless the brand was already checked in this conversation. If it says `NOT SET UP`, use `make-brand` before you start. Then follow the files it prints, `Look:` and `Voice:`, in everything you make.
 
 ## Voice
 
@@ -37,7 +37,9 @@ node "${CLAUDE_PLUGIN_ROOT}/scripts/render.mjs" video IN.html OUT.mp4 --size 108
 node "${CLAUDE_PLUGIN_ROOT}/scripts/render.mjs" video IN.html OUT.mp4 --size 1080x1920 --seconds 30 --audio VOICE.m4a
 ```
 
-The final version has 30 frames a second and takes around 2 seconds of work for each second of video, so run a long one in the background. Leave out `--audio` if there's no voice. Run it from the user's working folder, so that their own `brand/style.css` is used when they have one.
+Add `--theme dark` or `--theme light` when the user asks for that look. Without it, the brand's default is used. For both, render twice, into `<type>-dark/` and `<type>-light/`, and check each one.
+
+The final version has 30 frames a second and takes around 2 seconds of work for each second of video, so run a long one in the background. Leave out `--audio` if there's no voice. Run it from the user's working folder, so that a project's own brand is used when it has one.
 
 ## Look at it
 

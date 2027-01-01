@@ -37,15 +37,17 @@ function status(tool) {
   const copied = tool.skills?.every((skill) => existsSync(join(homedir(), '.claude/skills', skill, 'SKILL.md')));
   if (copied) return 'ready';
   if (!plugins) return 'unknown';
-  const plugin = plugins.find(({ id }) => id === tool.plugin);
-  return plugin ? (plugin.enabled ? 'ready' : 'turned off') : 'missing';
+  // The same plugin can come from another marketplace, so only the name has to match.
+  const copies = plugins.filter(({ id }) => id.split('@')[0] === tool.plugin.split('@')[0]);
+  if (copies.some(({ enabled }) => enabled)) return 'ready';
+  return copies.length ? 'turned off' : 'missing';
 }
 
 for (const [name, tool] of Object.entries(tools)) {
   const state = status(tool);
   console.log(`${state.padEnd(21)}${name}: ${tool.for}`);
   if (state === 'ready') continue;
-  const steps = state === 'turned off' ? [`claude plugin enable ${tool.plugin}`] : [...(tool.install ?? []), tool.manual, tool.then];
+  const steps = state === 'turned off' ? [`claude plugin enable ${plugins.find(({ id }) => id.split('@')[0] === tool.plugin.split('@')[0]).id}`] : [...(tool.install ?? []), tool.manual, tool.then];
   for (const step of steps.filter(Boolean)) console.log(`${' '.repeat(23)}${step}`);
   if (tool.without) console.log(`${' '.repeat(23)}Without it: ${tool.without}`);
 }

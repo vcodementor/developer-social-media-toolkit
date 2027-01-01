@@ -5,7 +5,13 @@
     "post": { "maxChars": 3000, "maxHashtags": 5 },
     "image": { "sizes": ["1080x1350", "1080x1080", "1200x627"], "maxFiles": 20 },
     "carousel": { "sizes": ["1080x1350"], "maxFiles": 20, "upload": "the PDF, as a document" },
-    "video": { "sizes": ["1920x1080", "1080x1920", "1080x1350"], "maxSeconds": 600 }
+    "video": { "sizes": ["1920x1080", "1080x1920", "1080x1350"], "maxSeconds": 600 },
+    "ad-text": { "maxChars": 150 },
+    "ad-headline": { "maxChars": 70 },
+    "ad-card-headline": { "maxChars": 45, "maxLines": 10, "minLines": 2 },
+    "ad-image": { "sizes": ["1200x1200", "1200x628"], "maxMB": 5 },
+    "ad-carousel": { "sizes": ["1080x1080"], "maxFiles": 10, "maxMB": 10 },
+    "ad-video": { "sizes": ["1920x1080", "1080x1920", "1080x1350"], "maxSeconds": 1800, "maxMB": 500, "note": "15 to 30 seconds works best. At least 3 seconds." }
   },
   "x": {
     "name": "X",
@@ -13,7 +19,11 @@
     "style": "One sharp idea per post. For more, write a thread where every post stands alone. Few or no hashtags.",
     "post": { "maxChars": 280, "counting": "x", "maxHashtags": 2 },
     "image": { "sizes": ["1600x900", "1080x1080", "1080x1350"], "maxFiles": 4 },
-    "video": { "sizes": ["1920x1080", "1080x1920"], "maxSeconds": 140 }
+    "video": { "sizes": ["1920x1080", "1080x1920"], "maxSeconds": 140 },
+    "ad-text": { "maxChars": 280, "counting": "x", "maxHashtags": 2 },
+    "ad-headline": { "maxChars": 70 },
+    "ad-image": { "sizes": ["1200x628", "1200x1200"] },
+    "ad-video": { "sizes": ["1920x1080", "1080x1920"], "maxSeconds": 140, "maxMB": 1000, "note": "About 15 seconds works best." }
   },
   "instagram": {
     "name": "Instagram",
@@ -23,7 +33,12 @@
     "image": { "sizes": ["1080x1350", "1080x1080"], "maxFiles": 1 },
     "carousel": { "sizes": ["1080x1350", "1080x1080"], "maxFiles": 20, "upload": "the PNG files, in order" },
     "story": { "sizes": ["1080x1920"], "maxFiles": 10, "maxSeconds": 60 },
-    "reel": { "sizes": ["1080x1920"], "maxSeconds": 180 }
+    "reel": { "sizes": ["1080x1920"], "maxSeconds": 180 },
+    "ad-text": { "maxChars": 125, "note": "For Reels ads, keep it to 44 characters." },
+    "ad-headline": { "maxChars": 40 },
+    "ad-image": { "sizes": ["1080x1350", "1440x2560"], "maxMB": 30, "note": "The tall size is for Stories and Reels: keep the top 14%, the bottom 35% and 6% on each side free of text." },
+    "ad-carousel": { "sizes": ["1080x1080", "1080x1350"], "maxFiles": 10, "maxMB": 30 },
+    "ad-video": { "sizes": ["1440x2560"], "maxSeconds": 900, "maxMB": 4000, "note": "Keep the top 14%, the bottom 35% and 6% on each side free of text. No licensed music." }
   },
   "facebook": {
     "name": "Facebook",
@@ -33,7 +48,13 @@
     "image": { "sizes": ["1080x1350", "1080x1080", "1200x630"], "maxFiles": 10 },
     "story": { "sizes": ["1080x1920"], "maxFiles": 10, "maxSeconds": 60 },
     "reel": { "sizes": ["1080x1920"], "maxSeconds": 90 },
-    "video": { "sizes": ["1920x1080", "1080x1350"], "maxSeconds": 14400 }
+    "video": { "sizes": ["1920x1080", "1080x1350"], "maxSeconds": 14400 },
+    "ad-text": { "maxChars": 125, "note": "For a carousel, keep it to 80 characters." },
+    "ad-headline": { "maxChars": 27 },
+    "ad-card-headline": { "maxChars": 20, "maxLines": 10, "minLines": 2 },
+    "ad-image": { "sizes": ["1440x1800", "1440x2560"], "maxMB": 30, "note": "The tall size is for Stories: keep the top 14%, the bottom 35% and 6% on each side free of text." },
+    "ad-carousel": { "sizes": ["1080x1080"], "maxFiles": 10, "maxMB": 30 },
+    "ad-video": { "sizes": ["1440x1800"], "maxSeconds": 14400, "maxMB": 4000 }
   },
   "threads": {
     "name": "Threads",
@@ -62,7 +83,9 @@
     "style": "Show the result in the first two seconds. Fast cuts, large on-screen text.",
     "post": { "maxChars": 2200, "maxHashtags": 5 },
     "carousel": { "sizes": ["1080x1920"], "maxFiles": 35, "upload": "the PNG files, in order" },
-    "reel": { "sizes": ["1080x1920"], "maxSeconds": 600 }
+    "reel": { "sizes": ["1080x1920"], "maxSeconds": 600 },
+    "ad-text": { "maxChars": 100, "maxHashtags": 0, "note": "No emojis, links, @ or braces." },
+    "ad-video": { "sizes": ["1080x1920"], "maxSeconds": 600, "maxMB": 500, "note": "9 to 15 seconds works best. At least 5 seconds." }
   },
   "youtube": {
     "name": "YouTube",
@@ -72,21 +95,34 @@
     "post": { "maxChars": 5000, "maxHashtags": 3 },
     "thumbnail": { "sizes": ["1280x720"], "maxFiles": 1, "maxMB": 2 },
     "reel": { "sizes": ["1080x1920"], "maxSeconds": 180 },
-    "video": { "sizes": ["1920x1080"], "maxSeconds": 43200 }
+    "video": { "sizes": ["1920x1080"], "maxSeconds": 43200 },
+    "ad-headline": { "maxChars": 40, "counting": "wide", "minLines": 3 },
+    "ad-long-headline": { "maxChars": 90, "counting": "wide", "minLines": 3 },
+    "ad-description": { "maxChars": 90, "counting": "wide", "minLines": 3 },
+    "ad-video": { "sizes": ["1920x1080", "1080x1920", "1080x1080", "1080x1350"], "note": "For a Demand Gen campaign in Google Ads. Longer than 15 seconds works best. At least 10 seconds to show before or during other videos." }
   },
   "pinterest": {
     "name": "Pinterest",
     "style": "Searchable and evergreen: cheat sheets, diagrams, roadmaps.",
     "title": { "maxChars": 100 },
     "post": { "maxChars": 500, "maxHashtags": 3 },
-    "image": { "sizes": ["1000x1500"], "maxFiles": 1 }
+    "image": { "sizes": ["1000x1500"], "maxFiles": 1 },
+    "ad-title": { "maxChars": 100, "note": "Only the first 40 characters may show in the feed." },
+    "ad-text": { "maxChars": 800 },
+    "ad-image": { "sizes": ["1000x1500"], "maxFiles": 1, "maxMB": 20 },
+    "ad-video": { "sizes": ["1080x1920", "1000x1500"], "maxSeconds": 900, "note": "6 to 15 seconds works best. At least 4 seconds." }
   },
   "reddit": {
     "name": "Reddit",
     "style": "Useful even if nobody clicks. Put the full substance in the post, disclose your own work, no hashtags. Read the subreddit's rules first.",
     "title": { "maxChars": 300 },
     "post": { "maxChars": 40000, "maxHashtags": 0 },
-    "image": { "sizes": ["1600x900", "1080x1350"], "maxFiles": 20 }
+    "image": { "sizes": ["1600x900", "1080x1350"], "maxFiles": 20 },
+    "ad-headline": { "maxChars": 100 },
+    "ad-card-caption": { "maxChars": 50, "maxLines": 6, "minLines": 2 },
+    "ad-image": { "sizes": ["1200x1200", "1200x1500", "1920x1080"], "maxMB": 20 },
+    "ad-carousel": { "sizes": ["1200x1200", "1200x1500", "1920x1080"], "maxFiles": 6, "maxMB": 20 },
+    "ad-video": { "sizes": ["1920x1080", "1200x1200", "1200x1500"], "maxSeconds": 900, "maxMB": 1000, "note": "5 to 30 seconds works best." }
   },
   "hackernews": {
     "name": "Hacker News",
@@ -113,5 +149,18 @@
     "style": "In-depth developer articles in Markdown. Good headings, since they become the table of contents.",
     "article": { "maxTags": 5 },
     "cover": { "sizes": ["1600x840"], "maxFiles": 1 }
+  },
+  "google-ads": {
+    "name": "Google Ads",
+    "aliases": ["google", "adwords"],
+    "style": "Ads only. In Search, answer the exact words people typed. In Display, one message and a clear picture. For video, use the youtube entry.",
+    "search-headline": { "maxChars": 30, "counting": "wide", "maxLines": 15, "minLines": 3 },
+    "search-description": { "maxChars": 90, "counting": "wide", "maxLines": 4, "minLines": 2 },
+    "search-path": { "maxChars": 15, "counting": "wide", "maxLines": 2 },
+    "display-headline": { "maxChars": 30, "counting": "wide", "maxLines": 5 },
+    "display-long-headline": { "maxChars": 90, "counting": "wide" },
+    "display-description": { "maxChars": 90, "counting": "wide", "maxLines": 5 },
+    "display-business-name": { "maxChars": 25, "counting": "wide" },
+    "display-image": { "sizes": ["1200x628", "600x600"], "maxFiles": 15, "note": "Needs at least one of each size." }
   }
 }

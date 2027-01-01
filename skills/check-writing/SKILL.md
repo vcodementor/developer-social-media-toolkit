@@ -15,7 +15,7 @@ It runs on this computer, uses no credits and sends the text nowhere. 0 to 19 me
 
 ## Read it too
 
-The script finds known phrases and patterns. Read the text yourself for what it can't see: claims with no detail behind them, lists of three for rhythm, paragraphs that all have the same shape, and an ending that repeats the start. Compare it with the voice in `brand/voice.md` from the working folder, or `${CLAUDE_PLUGIN_ROOT}/brand/voice.md`.
+The script finds known phrases and patterns. Read the text yourself for what it can't see: claims with no detail behind them, lists of three for rhythm, paragraphs that all have the same shape, and an ending that repeats the start. Compare it with the voice in the `Voice:` file that `node "${CLAUDE_PLUGIN_ROOT}/scripts/brand.mjs"` prints.
 
 ## Fix
 

@@ -13,11 +13,11 @@ export function findPlatform(name) {
   return key && platforms[key];
 }
 
-// X counts every link as 23 characters, and emoji and CJK characters as 2.
+// X and Google Ads count emoji and CJK characters as 2. X also counts every link as 23.
 export function countChars(text, counting) {
-  if (counting !== 'x') return text.length;
+  if (!counting) return text.length;
   const single = (c) => c <= 4351 || (c >= 8192 && c <= 8205) || (c >= 8208 && c <= 8223) || (c >= 8242 && c <= 8247);
-  return [...text.replace(/https?:\/\/\S+/g, 'x'.repeat(23))]
+  return [...(counting === 'x' ? text.replace(/https?:\/\/\S+/g, 'x'.repeat(23)) : text)]
     .reduce((sum, char) => sum + (single(char.codePointAt(0)) ? 1 : 2), 0);
 }
 
@@ -25,9 +25,14 @@ export function checkText(text, rule) {
   const problems = [];
   const body = text.trim();
   if (!body) problems.push('is empty');
-  if (rule.maxChars !== undefined) {
-    const count = countChars(body, rule.counting);
-    if (count > rule.maxChars) problems.push(`has ${count} characters, ${count - rule.maxChars} over the limit of ${rule.maxChars}`);
+  // Rules with a line count hold several texts, one per line, and the limit is for each.
+  const listed = rule.minLines ?? rule.maxLines;
+  const texts = listed ? body.split('\n').map((line) => line.trim()).filter(Boolean) : [body];
+  if (texts.length < rule.minLines) problems.push(`has ${texts.length} lines, and needs at least ${rule.minLines}`);
+  if (texts.length > rule.maxLines) problems.push(`has ${texts.length} lines, over the limit of ${rule.maxLines}`);
+  if (rule.maxChars !== undefined) for (const [index, text] of texts.entries()) {
+    const count = countChars(text, rule.counting);
+    if (count > rule.maxChars) problems.push(`${listed ? `line ${index + 1} ` : ''}has ${count} characters, ${count - rule.maxChars} over the limit of ${rule.maxChars}`);
   }
   if (rule.maxHashtags !== undefined) {
     const count = (body.match(/(?<![\p{L}\p{N}_&/])#[\p{L}\p{N}_]*\p{L}[\p{L}\p{N}_]*/gu) ?? []).length;

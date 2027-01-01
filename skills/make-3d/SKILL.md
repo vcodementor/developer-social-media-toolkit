@@ -7,7 +7,7 @@ description: Make 3D images and 3D animations for social media with three.js or 
 
 Use 3D only when depth explains something or shows a real object. Flat text and diagrams belong in `make-image` and `make-video`.
 
-**Brand first:** run `node "${CLAUDE_PLUGIN_ROOT}/scripts/brand.mjs"` from the user's working folder, unless the brand was already checked in this conversation. If it says `NOT SET UP`, use `make-brand` before you start. Then follow the brand in everything you make.
+**Brand first:** run `node "${CLAUDE_PLUGIN_ROOT}/scripts/brand.mjs"` from the user's working folder, unless the brand was already checked in this conversation. If it says `NOT SET UP`, use `make-brand` before you start. Then follow the files it prints, `Look:` and `Voice:`, in everything you make.
 
 ## Choose
 
@@ -26,6 +26,8 @@ Copy `${CLAUDE_PLUGIN_ROOT}/templates/3d.html` to the content's `source/` folder
 node "${CLAUDE_PLUGIN_ROOT}/scripts/render.mjs" video IN.html OUT.mp4 --size 1080x1920 --seconds 10
 node "${CLAUDE_PLUGIN_ROOT}/scripts/render.mjs" image IN.html OUT_FOLDER --size 1080x1350
 ```
+
+Add `--theme dark` or `--theme light` when the user asks for that look. Without it, the brand's default is used.
 
 Add `--local-files` only when the page loads a model or texture from disk. Use `three/addons/` for loaders such as `GLTFLoader`.
 

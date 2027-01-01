@@ -1,0 +1,22 @@
+/* Fixed colors for the tests, so that changing the real brand never breaks them.
+   The look with ":root" is the default. Move ":root, " to the other one to make it the default. */
+:root, [data-theme="dark"] {
+  --bg: #14171a;
+  --surface: #22272c;
+  --text: #f5f2ea;
+  --muted: #aab1b8;
+  --accent: #ffb000;
+}
+[data-theme="light"] {
+  --bg: #faf7f0;
+  --surface: #ece7dc;
+  --text: #14171a;
+  --muted: #565d64;
+  --accent: #b45f00;
+}
+:root {
+  --font: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--bg); color: var(--text); font-family: var(--font); }

@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, test } from 'node:test';
-import { checkBrand, contrast } from '../scripts/brand.mjs';
+import { brandFile, checkBrand, contrast } from '../scripts/brand.mjs';
 import { checkText, countChars, findPlatform } from '../scripts/check.mjs';
 import { createFolder } from '../scripts/folder.mjs';
 import { scoreText } from '../scripts/score.mjs';
@@ -13,7 +13,7 @@ import { sources } from '../scripts/trends.mjs';
 const root = join(import.meta.dirname, '..');
 const out = mkdtempSync(join(tmpdir(), 'devsocial-'));
 after(() => rmSync(out, { recursive: true }));
-const run = (script, ...args) => spawnSync('node', [join(root, 'scripts', script), ...args], { encoding: 'utf8' });
+const run = (script, ...args) => spawnSync('node', [join(root, 'scripts', script), ...args], { encoding: 'utf8', cwd: join(root, 'tests') });
 
 test('finds a platform by key, name or alias', () => {
   assert.equal(findPlatform('Twitter').name, 'X');
@@ -35,6 +35,15 @@ test('reports text over its limits', () => {
   assert.match(checkText('No front matter', { maxTags: 2 })[0], /no "tags/);
 });
 
+test('checks each line of an ad list by itself', () => {
+  const rule = findPlatform('google')['search-headline'];
+  assert.deepEqual(checkText(`${'a'.repeat(30)}\n\nTwo\nThree\n`, rule), []);
+  assert.match(checkText(`One\n${'a'.repeat(31)}\nThree`, rule)[0], /line 2 has 31 characters, 1 over/);
+  assert.match(checkText('One\nTwo', rule)[0], /needs at least 3/);
+  assert.match(checkText('a\n'.repeat(16), rule)[0], /over the limit of 15/);
+  assert.equal(countChars('広告', 'wide'), 4);
+});
+
 test('scores AI-sounding writing, and leaves plain writing and code alone', () => {
   const ai = scoreText("In today's fast-paced world, caching is a game-changer.\n\nIt’s not just fast, it’s seamless.\n\nThe result? Let's dive in.");
   assert.ok(ai.score >= 50, `scored ${ai.score}`);
@@ -53,6 +62,18 @@ test('renders slides and a PDF that pass the check', () => {
   assert.equal(files.length, 2);
   assert.equal(run('check.mjs', 'instagram', 'carousel', ...files).status, 0);
   assert.equal(run('check.mjs', 'instagram', 'story', ...files).status, 1);
+});
+
+test('renders the dark and the light look', () => {
+  const corner = (...options) => {
+    const folder = join(out, `look${options.at(-1) ?? ''}`);
+    const made = run('render.mjs', 'image', join(root, 'templates/image.html'), folder, '--size', '320x320', ...options);
+    assert.equal(made.status, 0, made.stderr);
+    return [...spawnSync('ffmpeg', ['-v', 'error', '-i', join(folder, '01.png'), '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-']).stdout.subarray(0, 3)];
+  };
+  assert.deepEqual(corner('--theme', 'light'), [0xfa, 0xf7, 0xf0]);
+  assert.deepEqual(corner('--theme', 'dark'), [0x14, 0x17, 0x1a]);
+  assert.deepEqual(corner(), [0x14, 0x17, 0x1a]);
 });
 
 test('renders a video that passes the check', () => {
@@ -93,16 +114,31 @@ test('gives every piece of content its own folder', () => {
 });
 
 test('knows when the brand is set up, and finds colors that are hard to read', () => {
-  const style = readFileSync(join(root, 'brand/style.css'), 'utf8');
+  const style = readFileSync(join(root, 'tests/brand/style.css'), 'utf8');
+  assert.deepEqual(checkBrand(readFileSync(join(root, 'templates/brand/style.css'), 'utf8'), '').problems, []);
   assert.ok(Math.abs(contrast('#000', '#ffffff') - 21) < 0.01);
   assert.deepEqual(checkBrand(style, '- **Name:**\n- **Handle:** @me'), { ready: false, problems: [] });
   assert.equal(checkBrand(style, '- **Name:** Asha').ready, true);
   assert.match(checkBrand(style.replace('#f5f2ea', '#333333'), '').problems[0], /--text on --bg is hard to read/);
   assert.match(checkBrand(style.replace('--accent', '--other'), '').problems[0], /no --accent/);
+  assert.match(checkBrand(style.replace('#565d64', '#dddddd'), '').problems[0], /light look: --muted on --bg is hard to read/);
+  assert.deepEqual(checkBrand(style.replace(/\[data-theme="light"\] \{[^}]*\}/, ''), '').problems, ['style.css has no light look, [data-theme="light"]']);
+});
+
+test("uses the project's brand, then the user's, then the blank starter", () => {
+  const [project, home] = ['project', 'home'].map((name) => join(out, name));
+  const [theirs, mine] = [join(project, 'brand'), join(home, '.dev-social-toolkit/brand')];
+  for (const folder of [theirs, mine]) mkdirSync(folder, { recursive: true });
+  assert.equal(brandFile('style.css', project, home), join(root, 'templates/brand/style.css'));
+  writeFileSync(join(mine, 'style.css'), '');
+  assert.equal(brandFile('style.css', project, home), join(mine, 'style.css'));
+  writeFileSync(join(theirs, 'style.css'), '');
+  assert.equal(brandFile('style.css', project, home), join(theirs, 'style.css'));
+  assert.equal(checkBrand('', readFileSync(join(root, 'templates/brand/voice.md'), 'utf8')).ready, false);
 });
 
 test('every skill that makes content checks the brand first', () => {
-  for (const name of ['write-post', 'write-blog', 'write-script', 'make-image', 'make-video', 'make-3d']) {
+  for (const name of ['write-ad', 'write-post', 'write-blog', 'write-script', 'make-image', 'make-video', 'make-3d']) {
     assert.ok(readFileSync(join(root, 'skills', name, 'SKILL.md'), 'utf8').includes('/scripts/brand.mjs'), name);
   }
 });
@@ -127,6 +163,7 @@ test('setup lists every command, skill and tool', () => {
 test('exposes every workflow as a Copilot skill linked to its shared instructions', () => {
   const sharedInstructions = {
     'check-writing': 'skills/check-writing/SKILL.md',
+    'create-ads': 'commands/ads.md',
     'create-auto': 'commands/auto.md',
     'create-content': 'commands/create.md',
     'find-trends': 'skills/find-trends/SKILL.md',
@@ -136,6 +173,7 @@ test('exposes every workflow as a Copilot skill linked to its shared instruction
     'make-video': 'skills/make-video/SKILL.md',
     'make-voice': 'skills/make-voice/SKILL.md',
     'show-tools': 'commands/setup.md',
+    'write-ad': 'skills/write-ad/SKILL.md',
     'write-blog': 'skills/write-blog/SKILL.md',
     'write-post': 'skills/write-post/SKILL.md',
     'write-script': 'skills/write-script/SKILL.md',
