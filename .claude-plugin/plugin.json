@@ -1,6 +1,6 @@
 {
   "name": "dev-social-toolkit",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Finds trends on a topic, then creates blogs, posts, scripts, images, carousels, stories, 3D, animations, reels and videos for any social media or blog platform you name. You post them yourself.",
   "author": { "name": "vcodementor", "url": "https://github.com/vcodementor" },
   "repository": "https://github.com/vcodementor/developer-social-media-toolkit",
