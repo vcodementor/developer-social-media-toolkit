@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Reel, video or animation</title>
+<!--
+  render.mjs adds brand/style.css, with its colors and fonts.
+  Animate with CSS. render.mjs steps every animation frame by frame, so no CSS transitions,
+  timers or requestAnimationFrame. For anything CSS can't do, such as typing or counting,
+  define window.renderAt = (ms) => { ... }, which draws the page as it looks at that moment.
+  Each .scene shows from --at, for --for.
+-->
+<style>
+body { width: 100vw; height: 100vh; overflow: hidden; position: relative; }
+/* Phones cover the top and bottom of a vertical video with buttons, so the text stays clear of them. */
+.scene { position: absolute; inset: 0; padding: 22vh 9vw 26vh; display: flex; flex-direction: column; justify-content: center; gap: 4vmin; opacity: 0; animation: show var(--for) linear var(--at) both; }
+.scene > * { animation: rise .5s cubic-bezier(.2,.8,.2,1) calc(var(--at) + var(--wait, 0s)) both; }
+@keyframes show { 0%, 100% { opacity: 0 } .1%, 99.9% { opacity: 1 } }
+@keyframes rise { from { opacity: 0; transform: translateY(6vmin) } }
+h1 { font-size: 12vmin; line-height: 1.02; letter-spacing: -0.03em; text-wrap: balance; }
+p { font-size: 5.5vmin; line-height: 1.35; color: var(--muted); }
+b { color: var(--accent); font-weight: inherit; }
+pre { font: 4.2vmin/1.6 var(--mono); background: var(--surface); padding: 5vmin; border-radius: 2vmin; white-space: pre-wrap; }
+</style>
+<section class="scene" style="--at:0s; --for:3s">
+  <h1>This query took <b>4 seconds</b></h1>
+</section>
+<section class="scene" style="--at:3s; --for:3s">
+  <pre id="code"></pre>
+  <p style="--wait:1.8s">One line fixed it.</p>
+</section>
+<script>
+const code = 'CREATE INDEX ON\n  orders (user_id);';
+window.renderAt = (ms) => {
+  const shown = Math.max(0, Math.floor((ms - 3300) / 45));
+  document.getElementById('code').textContent = code.slice(0, shown) || ' ';
+};
+</script>
+</html>

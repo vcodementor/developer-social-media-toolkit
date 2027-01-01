@@ -1,0 +1,30 @@
+---
+name: write-script
+description: Write a timed script for a reel, short, video or animation, with the spoken words, the on-screen text and the visuals of every scene. Use when the user wants a video script, reel script, storyboard or voiceover text.
+---
+
+# Write a script
+
+Write a script that someone can record from, and that `make-video` can turn into scenes.
+
+Read the platform's `style` and `maxSeconds` in `${CLAUDE_PLUGIN_ROOT}/platforms.json`, and the voice in `brand/voice.md` from the working folder, or `${CLAUDE_PLUGIN_ROOT}/brand/voice.md`.
+
+## Length
+
+If the user gives none: 20 to 40 seconds for a reel or short, 5 to 15 seconds for an animation, and 3 to 6 minutes for a video. Speech runs at about 2.5 words a second, so count the words with a tool and check that each scene's words fit its time.
+
+## Structure
+
+1. **Hook, the first 2 seconds:** show the result or the problem. No greeting and no logo.
+2. **Body:** one step or point per scene, each leading to the next.
+3. **End:** the takeaway. A call to action only if the user has one.
+
+It must make sense without sound, since many people watch muted: the on-screen text carries the point by itself, in 8 words or fewer per scene. Don't put the whole voiceover on screen.
+
+## Return
+
+| Time | Voice | On screen | Visual |
+|---|---|---|---|
+| 0:00-0:03 | The spoken words | The text shown | What is seen and how it moves |
+
+Say whether each visual is something `make-video` can draw (text, code, diagrams, shapes, still images) or footage the user has to record. After the table, give the spoken words alone in a code block, ready to read aloud.

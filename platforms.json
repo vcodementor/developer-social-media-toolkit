@@ -1,0 +1,117 @@
+{
+  "linkedin": {
+    "name": "LinkedIn",
+    "style": "First two lines must earn the 'see more' click. Short paragraphs, one clear lesson from real work, a question or takeaway at the end.",
+    "post": { "maxChars": 3000, "maxHashtags": 5 },
+    "image": { "sizes": ["1080x1350", "1080x1080", "1200x627"], "maxFiles": 20 },
+    "carousel": { "sizes": ["1080x1350"], "maxFiles": 20, "upload": "the PDF, as a document" },
+    "video": { "sizes": ["1920x1080", "1080x1920", "1080x1350"], "maxSeconds": 600 }
+  },
+  "x": {
+    "name": "X",
+    "aliases": ["twitter"],
+    "style": "One sharp idea per post. For more, write a thread where every post stands alone. Few or no hashtags.",
+    "post": { "maxChars": 280, "counting": "x", "maxHashtags": 2 },
+    "image": { "sizes": ["1600x900", "1080x1080", "1080x1350"], "maxFiles": 4 },
+    "video": { "sizes": ["1920x1080", "1080x1920"], "maxSeconds": 140 }
+  },
+  "instagram": {
+    "name": "Instagram",
+    "aliases": ["insta", "ig"],
+    "style": "The visual carries the message. Hook in the first 125 characters of the caption. Links in captions are not clickable, so say 'link in bio'.",
+    "post": { "maxChars": 2200, "maxHashtags": 5 },
+    "image": { "sizes": ["1080x1350", "1080x1080"], "maxFiles": 1 },
+    "carousel": { "sizes": ["1080x1350", "1080x1080"], "maxFiles": 20, "upload": "the PNG files, in order" },
+    "story": { "sizes": ["1080x1920"], "maxFiles": 10, "maxSeconds": 60 },
+    "reel": { "sizes": ["1080x1920"], "maxSeconds": 180 }
+  },
+  "facebook": {
+    "name": "Facebook",
+    "aliases": ["fb"],
+    "style": "Friendly and plain. Works for community news, events and short stories. Keep it well under the limit.",
+    "post": { "maxChars": 63206, "maxHashtags": 3 },
+    "image": { "sizes": ["1080x1350", "1080x1080", "1200x630"], "maxFiles": 10 },
+    "story": { "sizes": ["1080x1920"], "maxFiles": 10, "maxSeconds": 60 },
+    "reel": { "sizes": ["1080x1920"], "maxSeconds": 90 },
+    "video": { "sizes": ["1920x1080", "1080x1350"], "maxSeconds": 14400 }
+  },
+  "threads": {
+    "name": "Threads",
+    "style": "Conversational. An opinion or question people can answer. One topic tag only.",
+    "post": { "maxChars": 500, "maxHashtags": 1 },
+    "image": { "sizes": ["1080x1350", "1080x1080"], "maxFiles": 20 },
+    "video": { "sizes": ["1080x1920", "1080x1350"], "maxSeconds": 300 }
+  },
+  "bluesky": {
+    "name": "Bluesky",
+    "aliases": ["bsky"],
+    "style": "Plain and direct, no marketing tone. Developers are a large part of the audience.",
+    "post": { "maxChars": 300, "maxHashtags": 2 },
+    "image": { "sizes": ["1600x900", "1080x1080", "1080x1350"], "maxFiles": 4 },
+    "video": { "sizes": ["1920x1080", "1080x1920"], "maxSeconds": 180 }
+  },
+  "mastodon": {
+    "name": "Mastodon",
+    "style": "Helpful, not promotional. Write hashtags in CamelCase for screen readers. Some servers allow longer posts.",
+    "post": { "maxChars": 500, "maxHashtags": 4 },
+    "image": { "sizes": ["1600x900", "1080x1080"], "maxFiles": 4 },
+    "video": { "sizes": ["1920x1080", "1080x1920"], "maxSeconds": 300 }
+  },
+  "tiktok": {
+    "name": "TikTok",
+    "style": "Show the result in the first two seconds. Fast cuts, large on-screen text.",
+    "post": { "maxChars": 2200, "maxHashtags": 5 },
+    "carousel": { "sizes": ["1080x1920"], "maxFiles": 35, "upload": "the PNG files, in order" },
+    "reel": { "sizes": ["1080x1920"], "maxSeconds": 600 }
+  },
+  "youtube": {
+    "name": "YouTube",
+    "aliases": ["yt"],
+    "style": "Search words near the start of the title. First line of the description says what the viewer gets.",
+    "title": { "maxChars": 100 },
+    "post": { "maxChars": 5000, "maxHashtags": 3 },
+    "thumbnail": { "sizes": ["1280x720"], "maxFiles": 1, "maxMB": 2 },
+    "reel": { "sizes": ["1080x1920"], "maxSeconds": 180 },
+    "video": { "sizes": ["1920x1080"], "maxSeconds": 43200 }
+  },
+  "pinterest": {
+    "name": "Pinterest",
+    "style": "Searchable and evergreen: cheat sheets, diagrams, roadmaps.",
+    "title": { "maxChars": 100 },
+    "post": { "maxChars": 500, "maxHashtags": 3 },
+    "image": { "sizes": ["1000x1500"], "maxFiles": 1 }
+  },
+  "reddit": {
+    "name": "Reddit",
+    "style": "Useful even if nobody clicks. Put the full substance in the post, disclose your own work, no hashtags. Read the subreddit's rules first.",
+    "title": { "maxChars": 300 },
+    "post": { "maxChars": 40000, "maxHashtags": 0 },
+    "image": { "sizes": ["1600x900", "1080x1350"], "maxFiles": 20 }
+  },
+  "hackernews": {
+    "name": "Hacker News",
+    "aliases": ["hn", "hacker news"],
+    "style": "Plain factual title, no hype, no emojis. 'Show HN:' only for something people can try.",
+    "title": { "maxChars": 80 },
+    "post": { "maxChars": 2000, "maxHashtags": 0 }
+  },
+  "devto": {
+    "name": "DEV",
+    "aliases": ["dev", "dev.to"],
+    "style": "Practical tutorials and honest lessons, with runnable code. Markdown with front matter.",
+    "article": { "maxTags": 4 },
+    "cover": { "sizes": ["1000x420"], "maxFiles": 1 }
+  },
+  "medium": {
+    "name": "Medium",
+    "style": "Story-led, strong title and subtitle, few code blocks. Tables do not work, so use a list or an image.",
+    "article": { "maxTags": 5 },
+    "cover": { "sizes": ["1600x840"], "maxFiles": 1 }
+  },
+  "hashnode": {
+    "name": "Hashnode",
+    "style": "In-depth developer articles in Markdown. Good headings, since they become the table of contents.",
+    "article": { "maxTags": 5 },
+    "cover": { "sizes": ["1600x840"], "maxFiles": 1 }
+  }
+}

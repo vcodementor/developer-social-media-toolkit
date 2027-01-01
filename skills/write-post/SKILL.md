@@ -1,0 +1,34 @@
+---
+name: write-post
+description: Write a social media post, thread, caption or short written story for a named platform, in the user's voice and within the platform's limits. Use when the user wants text for LinkedIn, X, Instagram, Facebook, Threads, Bluesky, Mastodon, Reddit or any other social platform.
+---
+
+# Write a post
+
+Write text that a developer would stop for, and that reads as one person wrote it. Don't post anything.
+
+Read the platform's `style` and limits in `${CLAUDE_PLUGIN_ROOT}/platforms.json`, and the voice in `brand/voice.md` from the working folder, or `${CLAUDE_PLUGIN_ROOT}/brand/voice.md`.
+
+## Write
+
+1. **Find the one point.** Finish the sentence "After this, the reader knows that...". Cut everything that doesn't serve it.
+2. **Open with the most specific thing you have:** a result, a mistake, an error message or a surprising number. Not a question everyone ignores, and not "I'm excited to share".
+3. **Give the substance in the post.** A reader who never clicks should still learn something.
+4. **End when it's done.** Add a link or a question only if it has a purpose.
+
+For a **story**, tell what happened in order: the situation, what went wrong, what was tried, what changed. Use only events the user gave you.
+
+For a **thread**, each post makes sense alone and fits the limit by itself. The first one promises what the rest delivers.
+
+For several platforms, write each from the point up. Don't trim one text to fit everywhere.
+
+## Keep out
+
+- Invented facts, numbers, quotes or experiences
+- "Not X, but Y" lines, lists of three for rhythm, one-word sentences for drama
+- Hashtags inside sentences, or more than the platform's limit
+- An @handle you haven't confirmed on that platform. Write the plain name instead, and say so.
+
+## Return
+
+Each post in its own code block, labelled with its platform. Check the length with `scripts/check.mjs` and never count by eye.

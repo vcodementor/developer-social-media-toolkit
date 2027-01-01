@@ -1,0 +1,12 @@
+/* Brand look, shared by every image and video. Change it here once. */
+:root {
+  --bg: #14171a;
+  --surface: #22272c;
+  --text: #f5f2ea;
+  --muted: #aab1b8;
+  --accent: #ffb000;
+  --font: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--bg); color: var(--text); font-family: var(--font); }

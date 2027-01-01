@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Image or carousel</title>
+<!-- render.mjs adds brand/style.css, with its colors and fonts. Each .slide becomes one PNG. It fills the --size given to render.mjs. -->
+<style>
+.slide { width: 100vw; height: 100vh; padding: 8vmin; display: flex; flex-direction: column; justify-content: space-between; background: var(--bg); overflow: hidden; break-after: page; }
+.slide:last-child { break-after: auto; }
+h1 { font-size: 11vmin; line-height: 1.02; letter-spacing: -0.03em; text-wrap: balance; }
+h2 { font-size: 7.5vmin; line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
+p { font-size: 4.2vmin; line-height: 1.4; color: var(--muted); max-width: 30ch; }
+b { color: var(--accent); font-weight: inherit; }
+pre { font: 3.3vmin/1.6 var(--mono); background: var(--surface); padding: 5vmin; border-radius: 2vmin; white-space: pre-wrap; }
+footer { font-size: 3vmin; color: var(--muted); display: flex; justify-content: space-between; }
+</style>
+<section class="slide">
+  <div></div>
+  <h1>Your API is slow because of <b>one missing index</b></h1>
+  <footer><span>Postgres</span><span>1 / 2</span></footer>
+</section>
+<section class="slide">
+  <h2>Ask the planner first</h2>
+  <pre>EXPLAIN ANALYZE
+SELECT * FROM orders
+WHERE user_id = 42;</pre>
+  <p>"Seq Scan" on a big table means Postgres reads every row.</p>
+  <footer><span>Postgres</span><span>2 / 2</span></footer>
+</section>
+</html>
