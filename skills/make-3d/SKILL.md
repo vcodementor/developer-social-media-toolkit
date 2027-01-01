@@ -29,6 +29,8 @@ node "${CLAUDE_PLUGIN_ROOT}/scripts/render.mjs" image IN.html OUT_FOLDER --size 
 
 Add `--theme dark` or `--theme light` when the user asks for that look. Without it, the brand's default is used.
 
+For easing and timed steps, GSAP is available, as `make-video` says under "Build".
+
 Add `--local-files` only when the page loads a model or texture from disk. Use `three/addons/` for loaders such as `GLTFLoader`.
 
 ## Blender

@@ -72,13 +72,14 @@ try {
       document.head.prepend(style);
     }).observe(document, { childList: true, subtree: true });
   }, { css: brandCss, theme: values.theme });
-  // Chrome blocks modules from disk, so three.js is answered from node_modules under a made-up address.
-  const threeFolder = resolve(import.meta.dirname, '../node_modules/three');
-  await page.route('https://toolkit.local/three/**', (route) => route.fulfill({
-    path: join(threeFolder, new URL(route.request().url()).pathname.replace('/three/', '')),
-    contentType: 'text/javascript',
-    headers: { 'access-control-allow-origin': '*' },
-  }));
+  // Chrome blocks modules from disk, so libraries are answered from node_modules under a made-up address.
+  for (const [name, folder] of [['three', 'three'], ['gsap', 'gsap/dist']]) {
+    await page.route(`https://toolkit.local/${name}/**`, (route) => route.fulfill({
+      path: join(import.meta.dirname, '../node_modules', folder, new URL(route.request().url()).pathname.replace(`/${name}/`, '')),
+      contentType: 'text/javascript',
+      headers: { 'access-control-allow-origin': '*' },
+    }));
+  }
   await page.goto(pathToFileURL(resolve(input)).href, { waitUntil: 'load' });
   await page.evaluate(() => Promise.all([document.fonts.ready, window.ready]).then(() => {}));
   await (mode === 'image' ? renderImages(page) : renderVideo(page));

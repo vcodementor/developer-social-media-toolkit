@@ -23,7 +23,7 @@ Without a voice, give each scene enough time to read twice, and suggest adding m
 ## Build
 
 1. Copy `${CLAUDE_PLUGIN_ROOT}/templates/video.html` to the content's `source/` folder and edit the copy. Its comments explain how timing works: `--at` is when a scene starts, and `--for` is how long it stays.
-2. Animate with CSS `@keyframes` only. For typing, counting or drawing on a canvas, define `window.renderAt(ms)`, which draws the page from the time alone. CSS transitions, timers and `requestAnimationFrame` don't get recorded correctly.
+2. Animate with CSS `@keyframes` or GSAP. For typing, counting or drawing on a canvas, define `window.renderAt(ms)`, which draws the page from the time alone. CSS transitions, timers and `requestAnimationFrame` don't get recorded correctly. GSAP is installed too: load it with `<script src="https://toolkit.local/gsap/gsap.min.js"></script>`, build one `gsap.timeline({ paused: true })`, and call `timeline.seek(ms / 1000)` in `renderAt(ms)`. Don't use `gsap.to` outside that timeline, since it runs on its own clock.
 3. Let movement explain something: a request travelling, a list being sorted, a bar growing to its value. Keep the rest still. Nothing flashes more than 3 times a second.
 4. Keep text clear of the top 15% and the bottom 25% of a vertical video, where the app puts its buttons.
 5. Colors, fonts, real material and honesty follow the same rules as in the `make-image` skill.

@@ -84,6 +84,20 @@ test('renders a video that passes the check', () => {
   assert.equal(checked.status, 0, checked.stdout + checked.stderr);
 });
 
+test('records a paused GSAP timeline frame by frame', () => {
+  const page = join(out, 'gsap.html');
+  writeFileSync(page, `<!doctype html><div id="box" style="width:100px;height:100px;background:#f00"></div>
+<script src="https://toolkit.local/gsap/gsap.min.js"></script>
+<script>const timeline = gsap.timeline({ paused: true }).to('#box', { x: 200, duration: 1, ease: 'none' });
+window.renderAt = (ms) => timeline.seek(ms / 1000);</script>`);
+  const video = join(out, 'gsap.mp4');
+  const made = run('render.mjs', 'video', page, video, '--size', '320x320', '--seconds', '1', '--fps', '10');
+  assert.equal(made.status, 0, made.stderr);
+  const hashes = spawnSync('ffmpeg', ['-loglevel', 'error', '-i', video, '-map', '0:v', '-f', 'framemd5', '-'], { encoding: 'utf8' })
+    .stdout.split('\n').filter((line) => line && !line.startsWith('#')).map((line) => line.split(',').at(-1));
+  assert.notEqual(hashes[0], hashes.at(-1));
+});
+
 test('renders three.js, with the brand colors', () => {
   const folder = join(out, '3d');
   const made = run('render.mjs', 'image', join(root, 'templates/3d.html'), folder, '--size', '320x320');
