@@ -12,13 +12,14 @@ Read `${CLAUDE_PLUGIN_ROOT}/commands/create.md` and follow its "Before you start
 
 Send one message, before any other step, with:
 
+- which language to make the content in, unless my input names it
 - which brand to use, and the brand story and chat language if `make-brand` says to ask for them
 - up to 10 ideas to pick from, if I gave only a topic
 - what I want for 3D, animation and creative style
 
 After my reply, don't stop again, and don't grill me. Anything I leave unanswered, decide yourself.
 
-If my input says `no questions`, ask only which brand to use, and choose the idea, 3D, animation and style yourself.
+If my input says `no questions`, ask only which brand to use, take the language from my input or else the brand's `Language:` or English, and choose the idea, 3D, animation and style yourself.
 
 ## Choose the tools yourself
 

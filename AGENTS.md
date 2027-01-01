@@ -4,7 +4,7 @@ This repo is a Claude Code plugin called `dev-social-toolkit`. It creates conten
 
 - **Never post.** Nothing here publishes, schedules or uploads, and nothing needs a posting key. Ask before changing that.
 - **Names:** a skill is `<verb>-<object>`, with `find` for research, `write` for words, `make` for rendered files and `check` for reviews. Its `name:` equals its folder's name. In Claude-facing text, write it as `dev-social-toolkit:<name>`; in Copilot-facing text, use its skill name.
-- **`commands/create.md`** only calls skills in order and asks for approvals. Its order: brand, idea (up to 10, then grilling), source, platforms, words (3D and style question, marketing, SEO and writing checks, approval), build, check, auto fix, hand over. The work belongs in the skills, and each skill also works alone.
+- **`commands/create.md`** only calls skills in order and asks for approvals. The work belongs in the skills, and each skill also works alone.
 - **`commands/auto.md`** runs `create.md`, asking once at the start, or only about the brand with `no questions`. It holds only what differs, so change the steps in `create.md`.
 - **`commands/ads.md`** runs `create.md` for paid ads, and holds only what differs. It never publishes an ad, signs in to an ad account or spends money.
 - **Platform facts** live only in `platforms.json`. Skills read them from there and never repeat the numbers.
@@ -16,6 +16,22 @@ This repo is a Claude Code plugin called `dev-social-toolkit`. It creates conten
 - **Documents:** say "a connected tool that can open it", and never name an MCP server.
 - After changing a script, a template, `tools.json` or `platforms.json`, run `npm test`.
 - When you add or rename a skill or a platform, update `README.md`. For a skill or a tool, also update the lists in `commands/setup.md`.
+
+## Command steps
+
+A short map only. `create.md` and `auto.md` are the source, so update this table when their steps change.
+
+| Step | `/create` | `/auto` |
+|---|---|---|
+| Before you start | Brand, brand story and chat language. Asks for a missing topic, platform, type or content language | One message: content language, brand, brand story, chat language, idea, and 3D, animation and style. With `no questions`, only the brand |
+| 1. Find the idea | Up to 10 ideas, I pick one, then grilling | Uses the idea I picked, or picks one. No grilling |
+| 2. Understand the source | Reads it. Uses only proven facts | Same. Leaves out what is missing |
+| 3. Look up each platform | Reads `platforms.json` | Same. Picks one or two if I named none |
+| 4. Plan and write | Asks about 3D, animation and style. Marketing, SEO and writing checks. Waits for my approval | Same checks, no approval |
+| 5. Build | Images, slide decks, video, audio, 3D and text | Same |
+| 6. Check | Platform limits, and a look at every image and video | Same |
+| 7. Auto fix | Fixes what step 6 found, up to three rounds. Shows changes to approved words | Same, and lists what it fixed |
+| 8. Hand over | Files and what to post where | Also lists every choice it made |
 
 ## Chat language
 

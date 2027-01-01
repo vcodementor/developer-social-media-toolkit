@@ -11,8 +11,9 @@ Input: $ARGUMENTS. It can hold:
 - **Platforms:** one or more names, such as "LinkedIn and X".
 - **Type:** what to make: a blog, post, ad, story, script, image, carousel, slide deck, animation, reel, video or audio. If missing, suggest what suits each platform: an article for a blog platform, a reel for TikTok, a video for YouTube, a carousel for Instagram, and a post for the rest. For a paid ad, also read `${CLAUDE_PLUGIN_ROOT}/commands/ads.md` and follow its rules.
 - **Source:** a topic, an idea, a link, a file, a repo or a draft.
+- **Language:** the language to make the content in. If I didn't name one, ask, and suggest the brand's `Language:`.
 
-Ask for whatever is missing among these three in one message.
+Ask for whatever is missing among these four in one message. Write all words, captions and voiceover in that language.
 
 Some steps work better with other plugins, listed in `${CLAUDE_PLUGIN_ROOT}/tools.json`. Use one when its skill or tool is available to you now, and otherwise do the step without it. Don't stop the work to install anything: mention `/dev-social-toolkit:setup` once, at the end, if one would have helped. This flow's rules win over theirs: never post, never invent facts, and ask before anything with a `cost`.
 
