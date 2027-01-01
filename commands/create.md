@@ -41,7 +41,9 @@ Find each one in `${CLAUDE_PLUGIN_ROOT}/platforms.json`, by key, `name` or `alia
 
 If a platform isn't there, look up its text limits, image sizes and video limits in its official help pages. Show me what you found with the links, and mark what you couldn't confirm. Use those limits for this job, and offer to add the platform to `platforms.json`.
 
-If a platform can't take the type I asked for, such as a reel on Hacker News, say so and suggest the closest type that works.
+`platforms.json` has no entry for audio or slide decks. Before planning one, check the platform's official help for whether it accepts that file. A slide deck can go where documents can, such as LinkedIn.
+
+If a platform can't take the type I asked for, such as a reel on Hacker News or an audio file on Instagram, say so and suggest the closest type that works.
 
 ## 4. Plan and write, then ask me to approve
 

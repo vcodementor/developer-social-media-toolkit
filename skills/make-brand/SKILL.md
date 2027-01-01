@@ -29,7 +29,7 @@ node "${CLAUDE_PLUGIN_ROOT}/scripts/brand.mjs"
 
 ## Ask
 
-Ask everything in one short message. Leave out what you already know, and say that "choose for me" is a fine answer to all but the name:
+Ask everything in one short message. Leave out what you already know, and say that "choose for me" is a fine answer to all but the name and the story:
 
 1. **Name:** the name to show, and the handle and website if there are any.
 2. **Existing brand:** a website, logo or brand guide to take the look from.
@@ -59,7 +59,7 @@ Draft both files in a temporary folder, in its own `brand/` folder:
 - **`style.css`:** copy `${CLAUDE_PLUGIN_ROOT}/templates/brand/style.css` and change only the values. Keep every variable name, and write colors as `#rrggbb`.
 - **Both looks:** fill in `[data-theme="dark"]` and `[data-theme="light"]`, and put `:root, ` before the default one. Both are the same brand: keep the fonts and the accent's hue, and change only how light or dark each color is until it's easy to read. Don't just invert the colors. In an older file with one unnamed look, name it dark or light by its background, keep its values, and add the other.
 - **Fonts:** for a Google font, put its import on the first line, such as `@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=block");`, and name it first in `--font`. Rendering then needs the internet. Another font must be installed on this computer. Choose one that has the letters of the content's language. Keep a general font last.
-- **`voice.md`:** copy `${CLAUDE_PLUGIN_ROOT}/templates/brand/voice.md` and fill it in with the user's answers. Leave a line empty when they gave none, and never invent facts about them or their story.
+- **`voice.md`:** copy `${CLAUDE_PLUGIN_ROOT}/templates/brand/voice.md` and fill it in with the user's answers. Leave a line empty when they gave none, and never invent facts about them or their story. If they gave no story, write `- **Story:** skipped`, and with no chat language, `- **Chat language:** simple English`, so neither is asked again.
 
 Run the check from that temporary folder and fix every `FIX` line. If the user's own color is hard to read, keep it for shapes and suggest the nearest readable shade for text.
 

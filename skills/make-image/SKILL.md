@@ -38,7 +38,7 @@ If they're available, use `ui-ux-pro-max` to compare palettes, font pairs and la
 node "${CLAUDE_PLUGIN_ROOT}/scripts/render.mjs" image IN.html OUT_FOLDER --size 1080x1350
 ```
 
-Each `.slide` becomes `01.png`, `02.png` and so on. For a LinkedIn carousel, add `--pdf OUT_FOLDER/carousel.pdf`. For a slide deck, use `--size 1920x1080 --pdf OUT_FOLDER/slides.pdf` in `<platform>/slides/`, unless the platform's entry gives a document size. If it says playwright-core is missing, run the command it prints.
+Each `.slide` becomes `01.png`, `02.png` and so on. For a LinkedIn carousel, add `--pdf OUT_FOLDER/carousel.pdf`. For a slide deck, use `--size 1920x1080 --pdf OUT_FOLDER/slides.pdf` in `<platform>/slides/`. Keep that size even where the platform has a `carousel` entry, unless the user asks for another. If it says playwright-core is missing, run the command it prints.
 
 Add `--theme dark` or `--theme light` when the user asks for that look. Without it, the brand's default is used. For both, render twice, into `<type>-dark/` and `<type>-light/`, and check each one. Use the logo that suits the background.
 

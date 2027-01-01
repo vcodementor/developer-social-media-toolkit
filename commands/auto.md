@@ -10,14 +10,16 @@ Read `${CLAUDE_PLUGIN_ROOT}/commands/create.md` and follow its "Before you start
 
 ## Ask once
 
-Send one message, before any other step, with:
+First get ready without asking anything: run `brand.mjs`, and for a bare topic, `find-trends`. If it says `NOT SET UP`, ask the `make-brand` questions and save the brand. Then send one message, leaving out whatever is already answered, with:
 
 - which language to make the content in, unless my input names it
 - which brand to use, and the brand story and chat language if `make-brand` says to ask for them
 - up to 10 ideas to pick from, if I gave only a topic
 - what I want for 3D, animation and creative style
 
-After my reply, don't stop again, and don't grill me. Anything I leave unanswered, decide yourself.
+After my reply, don't stop again, and don't grill me. Anything I leave unanswered, decide yourself, except my brand story, which you never make up.
+
+For an audio file with no recording and no paid voice I agreed to, ask for one of them in that message. With `no questions`, write the script and say that the audio wasn't made.
 
 If my input says `no questions`, ask only which brand to use, take the language from my input or else the brand's `Language:` or English, and choose the idea, 3D, animation and style yourself.
 
@@ -34,7 +36,7 @@ Before each step, look through the skills and connected tools you have now, incl
 - **Brainstorming, grilling and planning skills:** don't use the ones that ask me questions. Choose the angle yourself.
 - **Plan, outline, script and words:** don't wait for approval. Check them yourself against the source, the voice and the platform's limits, fix what's weak, then build.
 - **A missing fact or personal story:** leave it out, and write from what you can link to. Never invent one.
-- **Voice:** use my recording if I gave one. Otherwise make the video silent, with the text on screen.
+- **Voice:** use my recording if I gave one. Otherwise make a video silent, with the text on screen. An audio file can't be silent: see "Ask once".
 - **A platform that isn't in `platforms.json`:** use the limits from its official pages, and leave the file as it is.
 - **A type the platform can't take:** make the closest one that works.
 
