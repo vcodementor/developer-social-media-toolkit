@@ -11,9 +11,9 @@ Input: $ARGUMENTS. It can hold:
 - **Platforms:** one or more names, such as "LinkedIn and X".
 - **Type:** what to make: a blog, post, ad, story, script, image, carousel, slide deck, animation, reel, video or audio. If missing, suggest what suits each platform: an article for a blog platform, a reel for TikTok, a video for YouTube, a carousel for Instagram, and a post for the rest. For a paid ad, also read `${CLAUDE_PLUGIN_ROOT}/commands/ads.md` and follow its rules.
 - **Source:** a topic, an idea, a link, a file, a repo or a draft.
-- **Language:** the language to make the content in. If I didn't name one, ask, and suggest the brand's `Language:`.
+- **Languages:** the language to chat with me in, and the language to make the content in.
 
-Ask for whatever is missing among these four in one message. Write all words, captions and voiceover in that language.
+Always ask me both, unless my input names them: "Which language should I chat with you in, and which language should the content be in?" Suggest the brand's `Chat language:` or simple English for the chat, and the brand's `Language:` for the content. Ask for whatever else is missing among these in the same message. Chat in my answer from then on. Write all words, captions and voiceover in that language.
 
 Some steps work better with other plugins, listed in `${CLAUDE_PLUGIN_ROOT}/tools.json`. Use one when its skill or tool is available to you now, and otherwise do the step without it. Don't stop the work to install anything: mention `/dev-social-toolkit:setup` once, at the end, if one would have helped. This flow's rules win over theirs: never post, never invent facts, and ask before anything with a `cost`.
 
@@ -32,7 +32,7 @@ You are the orchestrator. You talk with me, keep the order of the steps, and giv
 
 ## Before you start
 
-Run `node "${CLAUDE_PLUGIN_ROOT}/scripts/brand.mjs"` from the folder I'm working in. If it says `NOT SET UP`, use `dev-social-toolkit:make-brand` to ask me about my brand and save it, then go on. If it says `READY`, ask me whether to use the previous brand, another saved one or a new one, as `make-brand` says under "Check", and wait for my answer. Then follow that brand in all the words, images and videos, and chat with me in its `Chat language:`, in proper, simple words, or simple English if it has none. That doesn't change the language of the content. If a `FIX` line says the dark or light look is missing, add it with `dev-social-toolkit:make-brand` first.
+Run `node "${CLAUDE_PLUGIN_ROOT}/scripts/brand.mjs"` from the folder I'm working in. If it says `NOT SET UP`, use `dev-social-toolkit:make-brand` to ask me about my brand and save it, then go on. If it says `READY`, ask me whether to use the previous brand, another saved one or a new one, as `make-brand` says under "Check", and wait for my answer. Then follow that brand in all the words, images and videos, and chat with me in its `Chat language:`, in proper, simple words, or simple English if it has none. That doesn't change the language of the content. Ask every question in the chat language, even when I write in Hinglish or the content is in another language. If a `FIX` line says the dark or light look is missing, add it with `dev-social-toolkit:make-brand` first.
 
 ## 1. Find the idea
 
@@ -78,7 +78,7 @@ Then write all the words, since they're quick to change and rendering isn't:
 | Words on an image, a carousel, a slide deck or an Instagram or Facebook story | `dev-social-toolkit:make-image`, its "Plan the slides" part |
 | Words to be spoken in an audio file | `dev-social-toolkit:write-script` |
 
-Anything visual also gets a caption from `dev-social-toolkit:write-post`, and YouTube also gets a title.
+Every piece also gets, for each platform, the post to publish with it and its hashtags, from `dev-social-toolkit:write-post`: images, carousels, videos, audio, voiceovers and blogs. YouTube also gets a title.
 
 Before I see it, check the words for marketing with the `copy-editing` or `social` skill, and blogs and YouTube text for search with `seo-content`, if they're available. Take a suggestion only if it stays true to the source and the voice. Then check all of it with `dev-social-toolkit:check-writing`, and fix what it finds.
 
@@ -110,4 +110,4 @@ Fix everything step 6 found, without asking: each `FAIL`, and anything cut off, 
 
 ## 8. Hand over
 
-Check that every file is in the folder where it belongs and that none is missing. Then give me the content's folder and, for each platform, the path of every file and a short list of what to do there: what to upload, in what order, what to paste where, and the alt text for each image. Then ask whether to change anything. Say what you couldn't check, such as how a video sounds.
+Check that every file is in the folder where it belongs and that none is missing. Then give me the content's folder and, for each platform, the path of every file, the post text with its hashtags in a code block, and a short list of what to do there: what to upload, in what order, what to paste where, and the alt text for each image. Then ask whether to change anything. Say what you couldn't check, such as how a video sounds.

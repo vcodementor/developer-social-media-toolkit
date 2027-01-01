@@ -25,7 +25,7 @@ A short map only. `create.md` and `auto.md` are the source, so update this table
 
 | Step | `/create` | `/auto` |
 |---|---|---|
-| Before you start | Brand, brand story and chat language. Asks for a missing topic, platform, type or content language | One message: content language, brand, brand story, chat language, idea, and 3D, animation and style. With `no questions`, only the brand |
+| Before you start | Brand and brand story. Asks the chat and content language, and a missing topic, platform or type | One message: chat and content language, brand, brand story, idea, and 3D, animation and style. With `no questions`, only the brand |
 | 1. Find the idea | Up to 10 ideas, I pick one, then grilling | Uses the idea I picked, or picks one. No grilling |
 | 2. Understand the source | Reads it. Uses only proven facts | Same. Leaves out what is missing |
 | 3. Look up each platform | Reads `platforms.json` | Same. Picks one or two if I named none |

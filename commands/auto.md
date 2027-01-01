@@ -12,8 +12,8 @@ Read `${CLAUDE_PLUGIN_ROOT}/commands/create.md` and follow its "Your team" and "
 
 First get ready without asking anything: run `brand.mjs`, and for a bare topic, `find-trends`. If it says `NOT SET UP`, ask the `make-brand` questions and save the brand. Then send one message, leaving out whatever is already answered, with:
 
-- which language to make the content in, unless my input names it
-- which brand to use, and the brand story and chat language if `make-brand` says to ask for them
+- which language to chat in and which language to make the content in, unless my input names them
+- which brand to use, and the brand story if `make-brand` says to ask for it
 - up to 10 ideas to pick from, if I gave only a topic
 - what I want for 3D, animation and creative style
 
