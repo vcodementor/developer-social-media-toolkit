@@ -40,6 +40,7 @@ Install commands, costs and what happens without each one are in `${CLAUDE_PLUGI
 | `auto` | The whole job, asking once at the start | Everything below |
 | `create` | The whole job, with grilling and approvals | Everything below, `mattpocock-skills` and `superpowers` |
 | `ads` | Paid ads for each platform, with a campaign setup sheet | Everything below |
+| `reel` | A reel or video, changed by chatting, with voiceover, sound effects and music | Everything below |
 | `setup` | Checks and installs the tools | |
 | `make-brand` | Saves your colors, fonts, voice and story, and asks before each build which saved brand to use, or a new one | `ui-ux-pro-max`, `frontend-design`, `taste-skill`, `astryx`, `unslop` |
 | `find-trends` | Finds trends, researches a topic and brainstorms ideas | `last30days`, `superpowers`, `youtube-agent` |
@@ -52,6 +53,11 @@ Install commands, costs and what happens without each one are in `${CLAUDE_PLUGI
 | `make-video` | Reels, videos and animations | `ffmpeg`, `hyperframes` |
 | `make-3d` | 3D images and animations | `blender`, `mcp-for-blender`, `poly-haven`, `hunyuan3d-2`, `mapanything`, `unirig`, `ffmpeg` |
 | `make-voice` | Voiceover, audio files and timed captions | `uv`, `elevenlabs` |
+| `make-music` | Sound effects and music under the voice | `ffmpeg`, `elevenlabs` |
+
+### Agents
+
+`create`, `auto`, `ads` and `reel` give the work to these agents: `researcher`, `writer`, `designer`, `sound-maker`, `video-maker` and `reviewer`.
 
 ### Plugins
 

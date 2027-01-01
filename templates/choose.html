@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose colours and font</title>
+<!-- make-brand copies this page, edits COLORS, FONTS and SAMPLE, and gives the user its path to open in a browser. -->
+<style>
+body { margin: 0; padding: 24px; background: #e4e4e8; color: #111; font: 15px/1.5 system-ui, sans-serif; display: flex; flex-wrap: wrap; gap: 32px; justify-content: center; }
+main { max-width: 560px; flex: 1 1 320px; }
+button { font: inherit; cursor: pointer; border: 2px solid transparent; border-radius: 10px; background: #fff; padding: 10px 14px; margin: 0 6px 8px 0; text-align: left; }
+button[aria-pressed="true"] { border-color: #111; }
+i { display: inline-block; width: 18px; height: 18px; border-radius: 4px; border: 1px solid #0002; vertical-align: -4px; margin-right: 3px; }
+#phone { width: 320px; height: 570px; box-sizing: border-box; border-radius: 28px; padding: 60px 28px; display: flex; flex-direction: column; justify-content: center; gap: 20px; }
+#pill { align-self: flex-start; border-radius: 99px; padding: 4px 16px; }
+#big { font-size: 40px; line-height: 1.1; }
+#code { border-radius: 12px; padding: 16px; font: 15px/1.6 ui-monospace, Menlo, monospace; white-space: pre-wrap; }
+output { display: block; font-size: 22px; font-weight: 700; margin-top: 16px; }
+</style>
+<main>
+  <h2>Colour</h2><div id="colors"></div>
+  <h2>Font</h2><div id="fonts"></div>
+  <output></output>
+  <p>Type this in the chat, or say what to change.</p>
+</main>
+<div id="phone"><span id="pill">STEP 01</span><div id="big"></div><div id="code"></div></div>
+<script>
+// [name, background, surface, text, accent]
+const COLORS = [
+  ['Midnight + Amber', '#14171a', '#22272c', '#f5f2ea', '#ffb000'],
+  ['Paper + Cobalt', '#f7f6f2', '#e9e7df', '#16181d', '#1f3fd1'],
+  ['Ink + Lime', '#101312', '#1c2220', '#f4f7f2', '#c6f432'],
+  ['Cream + Berry', '#f9ecd0', '#fff6e0', '#2a1014', '#9e1138'],
+];
+// [Google font name, weight]
+const FONTS = [['Inter', 900], ['Poppins', 700], ['Space Grotesk', 700], ['Sora', 800], ['Archivo Black', 400], ['Bricolage Grotesque', 800]];
+const SAMPLE = { headline: 'This query took 4 seconds', highlight: '4 seconds', code: 'CREATE INDEX ON\n  orders (user_id);' };
+
+const $ = (id) => document.getElementById(id);
+const link = document.head.appendChild(document.createElement('link'));
+link.rel = 'stylesheet';
+link.href = 'https://fonts.googleapis.com/css2?' + FONTS.map(([name, weight]) => `family=${name.replaceAll(' ', '+')}:wght@${weight}`).join('&') + '&display=swap';
+let color = 0, font = 0;
+function add(box, html, pick) {
+  const button = document.createElement('button');
+  button.innerHTML = html;
+  button.onclick = () => { pick(); show(); };
+  $(box).append(button);
+}
+COLORS.forEach(([name, ...hex], n) => add('colors', `<b>${'ABCDEFGHIJ'[n]}. ${name}</b><br>${hex.map((h) => `<i style="background:${h}"></i>`).join('')}`, () => { color = n; }));
+FONTS.forEach(([name, weight], n) => add('fonts', `<span style="font-family:'${name}';font-weight:${weight}">${n + 1}. ${name}</span>`, () => { font = n; }));
+function show() {
+  const [name, bg, surface, text, accent] = COLORS[color];
+  const [family, weight] = FONTS[font];
+  Object.assign($('phone').style, { background: bg, color: text, fontFamily: `'${family}', sans-serif`, fontWeight: weight });
+  Object.assign($('pill').style, { background: accent, color: bg });
+  $('code').style.background = surface;
+  $('code').textContent = SAMPLE.code;
+  const [before, ...after] = SAMPLE.headline.split(SAMPLE.highlight);
+  const mark = Object.assign(document.createElement('span'), { textContent: after.length ? SAMPLE.highlight : '' });
+  mark.style.color = accent;
+  $('big').replaceChildren(before, mark, after.join(SAMPLE.highlight));
+  for (const [box, chosen] of [['colors', color], ['fonts', font]]) [...$(box).children].forEach((button, n) => button.setAttribute('aria-pressed', n === chosen));
+  document.querySelector('output').textContent = `${'ABCDEFGHIJ'[color]} + ${font + 1}  (${name}, ${family})`;
+}
+show();
+</script>
+</html>

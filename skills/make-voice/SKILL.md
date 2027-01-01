@@ -5,9 +5,11 @@ description: Get the voiceover for a reel or video, from the user's own recordin
 
 # Make a voice
 
-Start from an approved script. Ask the user once which one they want:
+Start from an approved script. If a `voiceover/` folder in the user's working folder, or the content's `assets/voiceover/`, already has audio for this script, use it without asking. If there are several, ask which.
 
-- **Their own recording:** give them the spoken words alone, and wait for the file. It sounds most like them.
+Otherwise ask the user once which one they want:
+
+- **Their own recording:** give them the spoken words alone, and ask them to record it, or make an MP3 from it in a tool such as ElevenLabs, and put it in `voiceover/`. Wait for the file.
 - **An AI voice:** use a connected voice tool, such as ElevenLabs. It uses the user's credits, so first tell them the number of characters and ask. Use a stock voice, or a clone of the user's own voice. Never clone or imitate anyone else. Generate one short line first, so they can judge the voice. Some platforms ask people to label AI content: remind them when they post.
 - **No voice:** the on-screen text carries it.
 
@@ -24,6 +26,15 @@ ffmpeg -i VOICE OUT_FOLDER/audio.mp3
 It goes in `<platform>/audio/`. Make captions only if the user wants them.
 
 ## Captions and timing
+
+Get the length and the pauses, and start each scene where a phrase starts:
+
+```bash
+ffprobe -v error -show_entries format=duration -of csv=p=0 VOICE
+ffmpeg -i VOICE -af silencedetect=noise=-32dB:d=0.18 -f null -
+```
+
+Then get the words:
 
 ```bash
 uv run "${CLAUDE_PLUGIN_ROOT}/scripts/transcribe.py" VOICE OUT_FOLDER

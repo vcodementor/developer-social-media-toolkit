@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 Create paid ads from this input: $ARGUMENTS
 
-Read `${CLAUDE_PLUGIN_ROOT}/commands/create.md` and follow its steps, using the input above. Where that file or a skill writes `CLAUDE_PLUGIN_ROOT` as a variable, it means `${CLAUDE_PLUGIN_ROOT}`. These rules replace its own where they differ:
+Read `${CLAUDE_PLUGIN_ROOT}/commands/create.md` and follow its "Your team" part and its steps, using the input above. Where that file or a skill writes `CLAUDE_PLUGIN_ROOT` as a variable, it means `${CLAUDE_PLUGIN_ROOT}`. These rules replace its own where they differ:
 
 - **Platforms:** "Meta" means Facebook and Instagram. "All" means every platform in `platforms.json` with entries that start with `ad-`, `search-` or `display-`. If I named none, suggest the two or three that suit the offer and audience, and ask.
 - **Step 1, the idea:** skip it, unless I ask for trends. What I'm selling is the source.

@@ -189,10 +189,12 @@ test('exposes every workflow as a Copilot skill linked to its shared instruction
     'create-ads': 'commands/ads.md',
     'create-auto': 'commands/auto.md',
     'create-content': 'commands/create.md',
+    'create-reel': 'commands/reel.md',
     'find-trends': 'skills/find-trends/SKILL.md',
     'make-3d': 'skills/make-3d/SKILL.md',
     'make-brand': 'skills/make-brand/SKILL.md',
     'make-image': 'skills/make-image/SKILL.md',
+    'make-music': 'skills/make-music/SKILL.md',
     'make-video': 'skills/make-video/SKILL.md',
     'make-voice': 'skills/make-voice/SKILL.md',
     'show-tools': 'commands/setup.md',
@@ -209,6 +211,32 @@ test('exposes every workflow as a Copilot skill linked to its shared instruction
   }
 
   assert.ok(readFileSync(join(root, '.github', 'copilot-instructions.md'), 'utf8').includes('repository root'));
+});
+
+test('mixes voice, music and sound effects to the asked length', () => {
+  const tone = join(out, 'tone.wav');
+  spawnSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', 'sine=d=1', tone]);
+  const mix = join(out, 'mix.m4a');
+  const made = run('mix.mjs', mix, '--seconds', '3', '--voice', tone, '--music', tone, '--sfx', 'whoosh@0,pop@1,click@1.5,ding@2');
+  assert.equal(made.status, 0, made.stderr);
+  const length = spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', mix], { encoding: 'utf8' }).stdout;
+  assert.ok(Math.abs(length - 3) < 0.1, length);
+  assert.equal(run('mix.mjs', mix, '--seconds', '3', '--sfx', 'boom@1').status, 1);
+});
+
+test('every agent is in the team and uses skills that exist', () => {
+  const create = readFileSync(join(root, 'commands/create.md'), 'utf8');
+  for (const file of readdirSync(join(root, 'agents'))) {
+    const name = file.replace('.md', '');
+    const agent = readFileSync(join(root, 'agents', file), 'utf8');
+    assert.match(agent, new RegExp(`^name: ${name}$`, 'm'));
+    assert.ok(create.includes(`dev-social-toolkit:${name}`), `create.md doesn't use ${name}`);
+    for (const [, skill] of agent.matchAll(/dev-social-toolkit:([a-z0-9-]+)/g)) assert.ok(existsSync(join(root, 'skills', skill)), skill);
+  }
+});
+
+test('every command that follows create.md uses the team', () => {
+  for (const name of ['auto', 'ads', 'reel']) assert.ok(readFileSync(join(root, 'commands', `${name}.md`), 'utf8').includes('"Your team"'), name);
 });
 
 test('builds trend searches that are safe for any topic', () => {

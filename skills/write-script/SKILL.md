@@ -13,12 +13,12 @@ Read the platform's `style` and `maxSeconds` in `${CLAUDE_PLUGIN_ROOT}/platforms
 
 ## Length
 
-If the user gives none: 20 to 40 seconds for a reel or short, 5 to 15 seconds for an animation, and 3 to 6 minutes for a video. Speech runs at about 2.5 words a second, so count the words with a tool and check that each scene's words fit its time.
+If the user gives none: 30 to 45 seconds for a reel or short, 5 to 15 seconds for an animation, and 3 to 6 minutes for a video. Speech runs at about 2.5 words a second, so count the words with a tool and check that each scene's words fit its time.
 
 ## Structure
 
 1. **Hook, the first 2 seconds:** show the result or the problem. No greeting and no logo.
-2. **Body:** one step or point per scene, each leading to the next.
+2. **Body:** one step or point per scene, each leading to the next. One line is one idea.
 3. **End:** the takeaway. A call to action only if the user has one.
 
 It must make sense without sound, since many people watch muted: the on-screen text carries the point by itself, in 8 words or fewer per scene. Don't put the whole voiceover on screen.

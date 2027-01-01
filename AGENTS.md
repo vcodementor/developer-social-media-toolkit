@@ -2,10 +2,12 @@
 
 This repo is a Claude Code plugin called `dev-social-toolkit`. It creates content, and the user posts it.
 
+- **Agents:** `agents/` holds one role each. An agent only says which skills it uses. `create.md` is the orchestrator and the only one that talks with the user. When you add an agent, add it to the table there and to `README.md` and `commands/setup.md`.
 - **Never post.** Nothing here publishes, schedules or uploads, and nothing needs a posting key. Ask before changing that.
 - **Names:** a skill is `<verb>-<object>`, with `find` for research, `write` for words, `make` for rendered files and `check` for reviews. Its `name:` equals its folder's name. In Claude-facing text, write it as `dev-social-toolkit:<name>`; in Copilot-facing text, use its skill name.
 - **`commands/create.md`** only calls skills in order and asks for approvals. The work belongs in the skills, and each skill also works alone.
 - **`commands/auto.md`** runs `create.md`, asking once at the start, or only about the brand with `no questions`. It holds only what differs, so change the steps in `create.md`.
+- **`commands/reel.md`** runs `create.md` for reels and videos, and holds only what differs.
 - **`commands/ads.md`** runs `create.md` for paid ads, and holds only what differs. It never publishes an ad, signs in to an ad account or spends money.
 - **Platform facts** live only in `platforms.json`. Skills read them from there and never repeat the numbers.
 - **Where files are saved** is described only in `folders.md`. A skill that saves files points there and says only which of its folders it uses.
@@ -28,7 +30,7 @@ A short map only. `create.md` and `auto.md` are the source, so update this table
 | 2. Understand the source | Reads it. Uses only proven facts | Same. Leaves out what is missing |
 | 3. Look up each platform | Reads `platforms.json` | Same. Picks one or two if I named none |
 | 4. Plan and write | Asks about 3D, animation and style. Marketing, SEO and writing checks. Waits for my approval | Same checks, no approval |
-| 5. Build | Images, slide decks, video, audio, 3D and text | Same |
+| 5. Build | Images, slide decks, video with sound, audio, 3D and text. Preview frames before the final video | Same, no preview |
 | 6. Check | Platform limits, and a look at every image and video | Same |
 | 7. Auto fix | Fixes what step 6 found, up to three rounds. Shows changes to approved words | Same, and lists what it fixed |
 | 8. Hand over | Files and what to post where | Also lists every choice it made |

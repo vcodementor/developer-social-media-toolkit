@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 Do the whole job, from this input: $ARGUMENTS
 
-Read `${CLAUDE_PLUGIN_ROOT}/commands/create.md` and follow its "Before you start" part and steps 1 to 8, using the input above. Where that file or a skill writes `CLAUDE_PLUGIN_ROOT` as a variable, it means `${CLAUDE_PLUGIN_ROOT}`. The rules below replace its approvals, and those of every skill you use.
+Read `${CLAUDE_PLUGIN_ROOT}/commands/create.md` and follow its "Your team" and "Before you start" parts and steps 1 to 8, using the input above. Where that file or a skill writes `CLAUDE_PLUGIN_ROOT` as a variable, it means `${CLAUDE_PLUGIN_ROOT}`. The rules below replace its approvals, and those of every skill you use.
 
 ## Ask once
 
@@ -25,7 +25,7 @@ If my input says `no questions`, ask only which brand to use, take the language 
 
 ## Choose the tools yourself
 
-Before each step, look through the skills and connected tools you have now, including ones that aren't in `tools.json`, and use those that clearly improve this piece of content. I shouldn't have to name any. Skip the ones that don't fit: more tools don't make it better. If one is missing or fails, do the step without it and carry on. Never install anything.
+Give the work to the agents in "Your team" without asking me, and answer their questions yourself, as "Decide instead of asking" says. Before each step, look through the skills and connected tools you have now, including ones that aren't in `tools.json`, and use those that clearly improve this piece of content. I shouldn't have to name any. Skip the ones that don't fit: more tools don't make it better. If one is missing or fails, do the step without it and carry on. Never install anything.
 
 ## Decide instead of asking
 
@@ -36,7 +36,8 @@ Before each step, look through the skills and connected tools you have now, incl
 - **Brainstorming, grilling and planning skills:** don't use the ones that ask me questions. Choose the angle yourself.
 - **Plan, outline, script and words:** don't wait for approval. Check them yourself against the source, the voice and the platform's limits, fix what's weak, then build.
 - **A missing fact or personal story:** leave it out, and write from what you can link to. Never invent one.
-- **Voice:** use my recording if I gave one. Otherwise make a video silent, with the text on screen. An audio file can't be silent: see "Ask once".
+- **Sound and preview:** add sound effects, and music only from my own files. Don't stop to show preview frames.
+- **Voice:** use my recording if I gave one, or one in `voiceover/`. Otherwise make a video silent, with the text on screen. An audio file can't be silent: see "Ask once".
 - **A platform that isn't in `platforms.json`:** use the limits from its official pages, and leave the file as it is.
 - **A type the platform can't take:** make the closest one that works.
 

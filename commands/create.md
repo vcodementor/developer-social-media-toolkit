@@ -17,6 +17,19 @@ Ask for whatever is missing among these four in one message. Write all words, ca
 
 Some steps work better with other plugins, listed in `${CLAUDE_PLUGIN_ROOT}/tools.json`. Use one when its skill or tool is available to you now, and otherwise do the step without it. Don't stop the work to install anything: mention `/dev-social-toolkit:setup` once, at the end, if one would have helped. This flow's rules win over theirs: never post, never invent facts, and ask before anything with a `cost`.
 
+## Your team
+
+You are the orchestrator. You talk with me, keep the order of the steps, and give the work to these agents. Give each one everything it needs, since it sees nothing of this chat. Run agents at the same time only when neither needs the other's files. Bring their questions to me. Without agents, do the work yourself with the same skills.
+
+| Agent | Steps |
+|---|---|
+| `dev-social-toolkit:researcher` | 1 and 2 |
+| `dev-social-toolkit:writer` | 4, the words |
+| `dev-social-toolkit:designer` | 5, images and 3D |
+| `dev-social-toolkit:sound-maker` | 5, before the video |
+| `dev-social-toolkit:video-maker` | 5, the video |
+| `dev-social-toolkit:reviewer` | 6 |
+
 ## Before you start
 
 Run `node "${CLAUDE_PLUGIN_ROOT}/scripts/brand.mjs"` from the folder I'm working in. If it says `NOT SET UP`, use `dev-social-toolkit:make-brand` to ask me about my brand and save it, then go on. If it says `READY`, ask me whether to use the previous brand, another saved one or a new one, as `make-brand` says under "Check", and wait for my answer. Then follow that brand in all the words, images and videos, and chat with me in its `Chat language:`, in proper, simple words, or simple English if it has none. That doesn't change the language of the content. If a `FIX` line says the dark or light look is missing, add it with `dev-social-toolkit:make-brand` first.
@@ -76,7 +89,7 @@ Show me the plan and each piece's score, then every piece in its own code block.
 First create this content's own folder as `${CLAUDE_PLUGIN_ROOT}/folders.md` says, and give its path to every skill below, so they all save in the right place. Save the approved plan as `source/plan.md`.
 
 - **Images, carousels, slide decks, stories, covers and thumbnails:** `dev-social-toolkit:make-image`. Every article gets a cover and every YouTube video a thumbnail.
-- **Reels, videos and animations:** `dev-social-toolkit:make-video`, with `dev-social-toolkit:make-voice` first if the plan has a voice.
+- **Reels, videos and animations:** `dev-social-toolkit:make-video`, with `dev-social-toolkit:make-voice` first if the plan has a voice, and `dev-social-toolkit:make-music` for sound effects and music. Show me preview frames before the final render.
 - **Audio:** `dev-social-toolkit:make-voice`, its "Audio only" part.
 - **Anything in 3D:** `dev-social-toolkit:make-3d`.
 - **Text:** `post.md` for posts and captions, `title.txt` for titles, and `article.md` for articles, in `<platform>/<type>/`. These files hold only what gets pasted. Scripts go in `source/script.md`.

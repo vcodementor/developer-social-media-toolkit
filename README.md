@@ -98,6 +98,15 @@ Only the folders a piece needs are created. See [`folders.md`](folders.md) for t
 
 It asks once, in one message: the language, the brand, which of up to 10 ideas, and what you want for 3D, animation and style. Then it writes, builds, checks and fixes the files without asking for approval. Add `no questions` and it picks the idea and style itself, and asks only about the brand. It never posts, installs anything, or spends credits you didn't agree to. Read the result before you post it, or use `/dev-social-toolkit:create` to approve each step.
 
+### Reels and videos
+
+```
+/dev-social-toolkit:reel JWT in 30 seconds
+/dev-social-toolkit:reel Instagram reel from ./notes.md, 45 seconds
+```
+
+It asks for the topic and length (30 to 45 seconds if you don't say), writes the script, takes your audio from `voiceover/` or an AI voice, adds sound effects and your music, and shows preview frames before the final render. After each of these you can say what to change. In Copilot, use `/create-reel`.
+
 ### Paid ads
 
 ```txt
@@ -126,6 +135,20 @@ Each one also works alone, such as `/dev-social-toolkit:make-image` in Claude Co
 | `make-video` | Animations, reels and videos |
 | `make-3d` | 3D images and animations with three.js or Blender |
 | `make-voice` | A voiceover or audio file, yours or AI, with timed captions from Whisper |
+| `make-music` | Sound effects and music, mixed under the voice |
+
+## Agents
+
+In Claude Code, the command you run is the orchestrator: it talks with you and gives each job to one agent.
+
+| Agent | Role |
+|---|---|
+| `researcher` | Trends, sources and facts |
+| `writer` | Scripts, posts, articles and ads |
+| `designer` | Images, slides, thumbnails and 3D |
+| `sound-maker` | Voiceover, sound effects and music |
+| `video-maker` | Reels, videos and animations |
+| `reviewer` | Checks the finished files |
 
 ## Platforms
 
