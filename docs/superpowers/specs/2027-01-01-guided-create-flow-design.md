@@ -23,9 +23,11 @@ Picked: all three, without a new command. `/create` is B, `/auto` is A, and `/au
 - `make-voice`: audio-only MP3. `make-image`: slide deck as PDF.
 - `README.md` and `commands/setup.md`: match the above.
 
+- GSAP: add it as an npm dependency so videos and 3D scenes can use it. Three.js is already installed and used by `make-3d`.
+
 ## Non-goals
 
-No posting, no new command, no new dependency.
+No posting, no new command, and no new dependency except GSAP.
 
 ## Left to the builder
 
