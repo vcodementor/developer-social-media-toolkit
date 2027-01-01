@@ -21,10 +21,16 @@ If the user gives none: 20 to 40 seconds for a reel or short, 5 to 15 seconds fo
 
 It must make sense without sound, since many people watch muted: the on-screen text carries the point by itself, in 8 words or fewer per scene. Don't put the whole voiceover on screen.
 
+For YouTube, if `yt-script` is available, use it to write and score several hooks, and keep the best. Its score is a hint, not a promise. For Shorts from a long video, use `yt-shorts` with the transcript. Give these skills `brand/voice.md` as the voice file.
+
+## Save
+
+Follow `${CLAUDE_PLUGIN_ROOT}/folders.md`: create the content's folder first, unless you were given one. Save the script as `source/script.md`.
+
 ## Return
 
 | Time | Voice | On screen | Visual |
 |---|---|---|---|
 | 0:00-0:03 | The spoken words | The text shown | What is seen and how it moves |
 
-Say whether each visual is something `make-video` can draw (text, code, diagrams, shapes, still images) or footage the user has to record. After the table, give the spoken words alone in a code block, ready to read aloud.
+Say whether each visual is something `make-video` can draw (text, code, diagrams, shapes, still images), a 3D scene for `make-3d`, or footage the user has to record. After the table, give the spoken words alone in a code block, ready to read aloud.

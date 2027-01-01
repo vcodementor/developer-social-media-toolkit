@@ -19,11 +19,15 @@ Write the words of every slide and get them approved before you design.
 
 ## Design
 
-1. Copy `${CLAUDE_PLUGIN_ROOT}/templates/image.html` to a temporary folder and edit the copy. It shows how the parts work. It isn't a layout to fill in.
+1. Copy `${CLAUDE_PLUGIN_ROOT}/templates/image.html` to the content's `source/` folder and edit the copy. It shows how the parts work. It isn't a layout to fill in.
 2. Choose a visual idea from the subject itself: the real code, the error, a diagram of the flow, a before and after, a chart of real numbers. Don't decorate with gradients, glows, blobs or stock icons.
 3. Colors and fonts come from `brand/style.css`, which the renderer adds by itself. Use its variables, such as `var(--accent)`.
 4. Size everything in `vmin`, so it works at any size. Body text is at least 3.5vmin and code at least 3vmin, to be readable on a phone.
 5. Use the user's photos, logos and screenshots by absolute path. Never draw a fake screenshot, fake logo or fake testimonial. Don't alter how a real person looks.
+
+If they're available, use `ui-ux-pro-max` to compare palettes, font pairs and layouts when the brand leaves them open, and `unslop` on the finished HTML to remove what looks AI-made. The brand file wins over both. For 3D, use `make-3d`.
+
+**Canva:** only when the user wants a design they can keep editing there, and a Canva tool is connected. Create it from the approved words, and give them the link. It's their Canva account, so don't change or delete designs already in it.
 
 ## Render
 
@@ -38,6 +42,10 @@ Run it from the user's working folder, so that their own `brand/style.css` is us
 ## Look at it
 
 Open every PNG and look at it. Fix anything cut off, overlapping, too small, hard to read against its background or misspelled, then render again. Also fix every "doesn't fit" warning. Then run `scripts/check.mjs`.
+
+## Save
+
+Follow `${CLAUDE_PLUGIN_ROOT}/folders.md`: create the content's folder first, unless you were given one. Finished images go in `<platform>/<type>/`, the HTML in `source/`, and the pictures it uses in `assets/images/`.
 
 ## Return
 

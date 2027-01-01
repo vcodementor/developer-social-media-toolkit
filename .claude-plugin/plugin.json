@@ -1,7 +1,7 @@
 {
-  "name": "devsocial",
-  "version": "0.1.0",
-  "description": "Creates blogs, posts, scripts, images, carousels, stories, animations, reels and videos for any social media or blog platform you name. You post them yourself.",
+  "name": "dev-social-toolkit",
+  "version": "1.0.0",
+  "description": "Finds trends on a topic, then creates blogs, posts, scripts, images, carousels, stories, 3D, animations, reels and videos for any social media or blog platform you name. You post them yourself.",
   "author": { "name": "vcodementor", "url": "https://github.com/vcodementor" },
   "repository": "https://github.com/vcodementor/developer-social-media-toolkit",
   "license": "MIT"

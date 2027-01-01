@@ -17,6 +17,8 @@ Agree on this with the user before writing the article, unless they gave you a d
 - **Title:** three options, with the words people would search for
 - **Sections:** one line each, in the order the reader needs them
 
+If they're available, use `seo-content-brief` for the search words and the questions readers ask, and `content-strategy` to choose between angles. Without them, search the web for the topic and see what the top pages miss.
+
 ## Write
 
 - The first paragraph states the problem and the result. No history of the technology.
@@ -26,6 +28,8 @@ Agree on this with the user before writing the article, unless they gave you a d
 - Check versions, flags and API names in the official docs, and link to them.
 - Say what doesn't work or what it costs. Honest limits earn trust.
 - End with what to do next, not a summary of what was just said.
+
+Then, if they're available, check the finished text with `seo-content`, and with `seo-geo` for how well AI assistants can quote it. Take a suggestion only if it also helps the reader.
 
 ## Format
 
@@ -44,6 +48,10 @@ Fill `canonical_url` with the original's address when the article is already pub
 
 - **DEV:** paste the whole file into the basic Markdown editor. Add `published: false` to the front matter, so it's saved as a draft. Tags have no spaces or hyphens.
 - **Medium and Hashnode:** the front matter isn't pasted. Tell the user which field each value goes in. Medium doesn't read Markdown, so for an article already published elsewhere suggest its import page, https://medium.com/p/import, which takes the address.
+
+## Save
+
+Follow `${CLAUDE_PLUGIN_ROOT}/folders.md`: create the content's folder first, unless you were given one. Save the article as `article.md` in `<platform>/article/`.
 
 ## Return
 

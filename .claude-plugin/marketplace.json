@@ -1,9 +1,9 @@
 {
-  "name": "devsocial",
+  "name": "dev-social-toolkit",
   "owner": { "name": "vcodementor", "url": "https://github.com/vcodementor" },
   "plugins": [
     {
-      "name": "devsocial",
+      "name": "dev-social-toolkit",
       "source": "./",
       "description": "Creates content for any social media or blog platform you name. You post it yourself."
     }

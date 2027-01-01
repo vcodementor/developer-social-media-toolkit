@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>3D animation</title>
+<!--
+  render.mjs supplies three.js, and brand/style.css with its colors. Draw everything from the time in
+  renderAt(ms), never from a clock. Put loading, such as a model or a texture, in window.ready, and run
+  render.mjs with its local-files option to load files from disk. The .slide class also lets it render as a still.
+-->
+<style>
+body, .slide { width: 100vw; height: 100vh; overflow: hidden; position: relative; }
+canvas { position: absolute; inset: 0; }
+h1 { position: absolute; left: 9vw; right: 9vw; top: 18vh; font-size: 11vmin; line-height: 1.04; letter-spacing: -0.03em; text-wrap: balance; }
+</style>
+<div class="slide"><canvas></canvas><h1>A request hits three servers</h1></div>
+<script type="importmap">
+{ "imports": { "three": "https://toolkit.local/three/build/three.module.js", "three/addons/": "https://toolkit.local/three/examples/jsm/" } }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const color = (name) => new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue(name).trim());
+const renderer = new THREE.WebGLRenderer({ canvas: document.querySelector('canvas'), antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+
+const scene = new THREE.Scene();
+scene.background = color('--bg');
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment()).texture;
+scene.environmentIntensity = 0.5;
+const camera = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, 0.1, 100);
+
+const light = new THREE.DirectionalLight('white', 2.5);
+light.position.set(4, 8, 5);
+light.castShadow = true;
+light.shadow.mapSize.set(2048, 2048);
+scene.add(light);
+
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.ShadowMaterial({ opacity: 0.45 }));
+floor.rotation.x = -Math.PI / 2;
+floor.receiveShadow = true;
+scene.add(floor);
+
+const servers = [-1.5, 0, 1.5].map((x) => {
+  const box = new THREE.Mesh(new THREE.BoxGeometry(1, 1.8, 1), new THREE.MeshStandardMaterial({ color: color('--surface'), roughness: 0.45 }));
+  box.position.set(x, 0.9, 0);
+  box.castShadow = box.receiveShadow = true;
+  scene.add(box);
+  return box;
+});
+const request = new THREE.Mesh(new THREE.SphereGeometry(0.2, 48, 32), new THREE.MeshStandardMaterial({ color: color('--accent'), roughness: 0.3 }));
+request.castShadow = true;
+scene.add(request);
+
+window.renderAt = (ms) => {
+  const time = ms / 1000;
+  const step = Math.min(time, 2.999);
+  const index = Math.floor(step);
+  request.position.set(-1.5 + 1.5 * (index + step % 1) - 0.75, 2 + Math.abs(Math.cos((step % 1) * Math.PI)) * 0.9, 0);
+  servers.forEach((server, i) => server.material.emissive.copy(color('--accent')).multiplyScalar(Math.max(0, 0.5 - Math.abs(time - i - 0.5))));
+  const distance = Math.max(11, 9.5 / camera.aspect); // a narrow page needs more distance to fit the same width
+  camera.position.set(Math.sin(time * 0.15) * distance * 0.25, distance * 0.3, distance);
+  camera.lookAt(0, 2.2, 0);
+  renderer.render(scene, camera);
+};
+window.renderAt(0);
+</script>
+</html>

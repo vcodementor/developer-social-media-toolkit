@@ -1,0 +1,82 @@
+---
+description: Show which tools and plugins the toolkit can use are ready, and install the ones I choose
+disable-model-invocation: true
+---
+
+Run this, and show me the result as a short table: ready, missing, or needs something from me.
+
+```bash
+node "${CLAUDE_PLUGIN_ROOT}/scripts/tools.mjs"
+```
+
+It can't check the ones marked "by hand". For those, look at whether you have a matching connected tool or skill now.
+
+For everything that isn't ready, tell me what I'd gain, what happens without it, and its `cost` from `${CLAUDE_PLUGIN_ROOT}/tools.json` if it has one. Of these, only ffmpeg is required. The script doesn't check Node.js, Google Chrome or the npm packages, so check those yourself.
+
+Ask me which to install. These are other people's plugins and run with my permissions, so install only the ones I name, with the commands shown, one at a time. Never ask for a key or password in the chat: give me the sign-in step to do myself.
+
+For `elevenlabs` marked "added, not connected", run `claude mcp get elevenlabs` and compare its address with the one in `tools.json`. If it differs, show me both and ask before replacing it.
+
+At the end, remind me to restart Claude Code or run `/reload-plugins`.
+
+If I ask what the toolkit uses, show me the lists below.
+
+## Where files are saved
+
+If I ask where my files go, explain the layout in `${CLAUDE_PLUGIN_ROOT}/folders.md`. There's nothing to set up: each piece of content gets its own folder in `output/`, in the folder I'm working in.
+
+## What this toolkit uses
+
+Install commands, costs and what happens without each one are in `${CLAUDE_PLUGIN_ROOT}/tools.json`.
+
+### Its own commands and skills
+
+| Name | Does | Can also use |
+|---|---|---|
+| `auto` | The whole job, without approvals | Everything below |
+| `create` | The whole job, with approvals | Everything below |
+| `setup` | Checks and installs the tools | |
+| `find-trends` | Finds trending ideas | `youtube-agent` |
+| `write-post` | Posts, threads and captions | `marketing-skills`, `youtube-agent` |
+| `write-blog` | Articles and tutorials | `claude-seo`, `marketing-skills` |
+| `write-script` | Timed video scripts | `youtube-agent` |
+| `check-writing` | Scores how AI-written a text sounds | |
+| `make-image` | Images, carousels, covers and thumbnails | `ui-ux-pro-max`, `unslop`, `canva` |
+| `make-video` | Reels, videos and animations | `ffmpeg`, `hyperframes` |
+| `make-3d` | 3D images and animations | `blender`, `mcp-for-blender`, `poly-haven`, `hunyuan3d-2`, `mapanything`, `unirig`, `ffmpeg` |
+| `make-voice` | Voiceover and timed captions | `uv`, `elevenlabs` |
+
+### Plugins
+
+| Plugin | Skills it adds |
+|---|---|
+| `youtube-agent` | `yt-viral`, `yt-script`, `yt-package`, `yt-seo`, `yt-chapters`, `yt-shorts`, `yt-retention` |
+| `claude-seo` | `seo-content-brief`, `seo-content`, `seo-geo` |
+| `marketing-skills` | `social`, `content-strategy`, `copywriting`, `copy-editing` |
+| `ui-ux-pro-max` | `ui-ux-pro-max`, `banner-design` |
+| `unslop` | `unslop` |
+| `hyperframes` | `hyperframes`, `media-use`, `hyperframes-registry` |
+| `mcp-for-blender` | None: it adds an MCP server |
+
+### MCP servers and connections
+
+| Name | Used for | To connect |
+|---|---|---|
+| `elevenlabs` | AI voiceover, with your credits | Add it, then sign in with `/mcp` |
+| `canva` | Designs you can keep editing | Your claude.ai connector settings |
+| `mcp-for-blender` | Working in an open Blender | In Blender's 3D Viewport sidebar: MCP for Blender, Connect to MCP server |
+
+### Programs
+
+| Name | Used for | Needed |
+|---|---|---|
+| Node.js 20 or newer | Running the scripts | Yes |
+| Google Chrome | Rendering images and video | Yes |
+| `playwright-core` and `three` | Controlling Chrome, and 3D scenes. Installed by `npm install` in the toolkit's folder | Yes |
+| `ffmpeg` | Encoding and checking video | Yes |
+| `uv` | Running Whisper for captions. The first run downloads about 500 MB | No |
+| `blender` | Realistic 3D | No |
+| `poly-haven` | Free 3D models, textures and lighting. A website, so there's nothing to install | No |
+| `hunyuan3d-2` | A 3D model from one image. Needs 6 to 16 GB of graphics memory. Not licensed for the EU, the UK or South Korea | No |
+| `mapanything` | A 3D scene from photos. Slow without an NVIDIA GPU | No |
+| `unirig` | Automatic 3D skeletons. Needs an NVIDIA GPU, so not on a Mac | No |

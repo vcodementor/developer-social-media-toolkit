@@ -22,12 +22,23 @@ For a **thread**, each post makes sense alone and fits the limit by itself. The 
 
 For several platforms, write each from the point up. Don't trim one text to fit everywhere.
 
+## Other skills, when available
+
+- **`social`** or **`copywriting`** for more hooks to choose from, and **`copy-editing`** for a last pass.
+- **YouTube:** `yt-package` for the title and thumbnail words together, `yt-seo` for the description, and `yt-chapters` for chapters. They look for a voice file of their own: give them `brand/voice.md` instead.
+
+Keep only what is true and sounds like the user.
+
 ## Keep out
 
 - Invented facts, numbers, quotes or experiences
 - "Not X, but Y" lines, lists of three for rhythm, one-word sentences for drama
 - Hashtags inside sentences, or more than the platform's limit
 - An @handle you haven't confirmed on that platform. Write the plain name instead, and say so.
+
+## Save
+
+Follow `${CLAUDE_PLUGIN_ROOT}/folders.md`: create the content's folder first, unless you were given one. Once the words are approved, save each post as `post.md` in `<platform>/<type>/`.
 
 ## Return
 

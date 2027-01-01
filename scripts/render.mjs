@@ -10,7 +10,8 @@ import { parseArgs } from 'node:util';
 
 const USAGE = `Usage:
   render.mjs image IN.html OUT_FOLDER --size 1080x1350 [--pdf OUT.pdf]
-  render.mjs video IN.html OUT.mp4 --size 1080x1920 --seconds 20 [--fps 30] [--audio voice.m4a]`;
+  render.mjs video IN.html OUT.mp4 --size 1080x1920 --seconds 20 [--fps 30] [--audio voice.m4a]
+Add --local-files when the page itself loads files from disk, such as a 3D model.`;
 
 function fail(message) {
   console.error(message);
@@ -27,6 +28,7 @@ try {
       seconds: { type: 'string' },
       fps: { type: 'string', default: '30' },
       audio: { type: 'string' },
+      'local-files': { type: 'boolean', default: false },
     },
   });
 } catch (error) {
@@ -46,20 +48,34 @@ const brandStyle = existsSync(ownStyle) ? ownStyle : resolve(import.meta.dirname
 
 const { chromium } = await import('playwright-core').catch(() =>
   fail(`playwright-core is missing. Run: npm install --prefix "${resolve(import.meta.dirname, '..')}"`));
-const browser = await chromium.launch({ channel: 'chrome' }).catch((error) =>
+const browser = await chromium.launch({
+  channel: 'chrome',
+  args: values['local-files'] ? ['--allow-file-access-from-files'] : [],
+}).catch((error) =>
   fail(`Could not start Google Chrome. Is it installed?\n${error.message}`));
 
 try {
   const page = await browser.newPage({ viewport: { width, height } });
   page.on('pageerror', (error) => { throw error; });
-  await page.goto(pathToFileURL(resolve(input)).href, { waitUntil: 'load' });
-  // The brand styles go first, so the page's own styles can override them.
-  await page.evaluate((css) => {
-    const style = document.createElement('style');
-    style.textContent = css;
-    document.head.prepend(style);
+  // The brand styles go first, so the page's own scripts can read them and its styles can override them.
+  await page.addInitScript((css) => {
+    new MutationObserver((_, observer) => {
+      if (!document.head) return;
+      observer.disconnect();
+      const style = document.createElement('style');
+      style.textContent = css;
+      document.head.prepend(style);
+    }).observe(document, { childList: true, subtree: true });
   }, readFileSync(brandStyle, 'utf8'));
-  await page.evaluate(() => document.fonts.ready);
+  // Chrome blocks modules from disk, so three.js is answered from node_modules under a made-up address.
+  const threeFolder = resolve(import.meta.dirname, '../node_modules/three');
+  await page.route('https://toolkit.local/three/**', (route) => route.fulfill({
+    path: join(threeFolder, new URL(route.request().url()).pathname.replace('/three/', '')),
+    contentType: 'text/javascript',
+    headers: { 'access-control-allow-origin': '*' },
+  }));
+  await page.goto(pathToFileURL(resolve(input)).href, { waitUntil: 'load' });
+  await page.evaluate(() => Promise.all([document.fonts.ready, window.ready]).then(() => {}));
   await (mode === 'image' ? renderImages(page) : renderVideo(page));
 } finally {
   await browser.close();

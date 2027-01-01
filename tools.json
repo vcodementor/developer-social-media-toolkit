@@ -1,0 +1,103 @@
+{
+  "ffmpeg": {
+    "for": "Encoding and checking every video",
+    "required": true,
+    "command": "ffmpeg",
+    "install": ["brew install ffmpeg"]
+  },
+  "uv": {
+    "for": "Running Whisper, which turns a voice recording into timed captions, without installing it",
+    "command": "uv",
+    "install": ["brew install uv"],
+    "without": "No automatic captions or word timings"
+  },
+  "youtube-agent": {
+    "for": "YouTube trends, hooks, titles with thumbnails, descriptions, chapters, and Shorts found in a long video",
+    "plugin": "youtube-agent@youtube-agent-skill",
+    "skills": ["yt-viral", "yt-script", "yt-package", "yt-seo", "yt-chapters", "yt-shorts", "yt-retention"],
+    "install": ["claude plugin marketplace add Jakeschincariol/youtube-agent-skill", "claude plugin install youtube-agent@youtube-agent-skill"],
+    "without": "write-script and write-post do it alone"
+  },
+  "claude-seo": {
+    "for": "Search keywords, article briefs, and content checks for blogs",
+    "plugin": "claude-seo@agricidaniel-claude-seo",
+    "skills": ["seo-content-brief", "seo-content", "seo-geo"],
+    "install": ["claude plugin marketplace add AgriciDaniel/claude-seo", "claude plugin install claude-seo@agricidaniel-claude-seo"],
+    "without": "write-blog chooses search words alone"
+  },
+  "marketing-skills": {
+    "for": "Hooks, content ideas, and editing copy",
+    "plugin": "marketing-skills@marketingskills",
+    "skills": ["social", "content-strategy", "copywriting", "copy-editing"],
+    "install": ["claude plugin marketplace add coreyhaines31/marketingskills", "claude plugin install marketing-skills@marketingskills"],
+    "without": "write-post does it alone"
+  },
+  "ui-ux-pro-max": {
+    "for": "Color palettes, font pairs, and layout styles for images",
+    "plugin": "ui-ux-pro-max@ui-ux-pro-max-skill",
+    "skills": ["ui-ux-pro-max", "banner-design"],
+    "install": ["claude plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill", "claude plugin install ui-ux-pro-max@ui-ux-pro-max-skill"],
+    "without": "make-image uses brand/style.css alone"
+  },
+  "unslop": {
+    "for": "Removing the AI-made look from images and video frames",
+    "plugin": "unslop@heydamir",
+    "skills": ["unslop"],
+    "install": ["claude plugin marketplace add heydamir/unslop", "claude plugin install unslop@heydamir"],
+    "without": "make-image follows its own design rules"
+  },
+  "hyperframes": {
+    "for": "Videos with recorded footage, music, or ready-made motion blocks",
+    "plugin": "hyperframes@hyperframes",
+    "skills": ["hyperframes", "media-use", "hyperframes-registry"],
+    "install": ["claude plugin marketplace add heygen-com/hyperframes", "claude plugin install hyperframes@hyperframes"],
+    "without": "make-video draws everything and can't use footage"
+  },
+  "blender": {
+    "for": "Realistic 3D stills and animation",
+    "command": "blender",
+    "install": ["brew install --cask blender"],
+    "without": "make-3d uses three.js"
+  },
+  "mcp-for-blender": {
+    "for": "Working in an open Blender: 3D libraries, generated models, and rigging",
+    "plugin": "mcp-for-blender@mcp-for-blender",
+    "install": ["claude plugin marketplace add ahujasid/mcp-for-blender", "claude plugin install mcp-for-blender@mcp-for-blender"],
+    "cost": "Generated models, service rigging, and cloud renders can cost money",
+    "without": "make-3d runs Blender in the background with a script"
+  },
+  "unirig": {
+    "for": "Automatic skeletons for 3D characters",
+    "manual": "Needs a computer with an NVIDIA (CUDA) GPU with at least 8 GB of memory, so it doesn't run on a Mac. Setup: https://github.com/VAST-AI-Research/UniRig",
+    "without": "make-3d rigs in Blender"
+  },
+  "poly-haven": {
+    "for": "Free 3D models, textures, and lighting for 3D scenes",
+    "manual": "Nothing to install: make-3d downloads from https://polyhaven.com without an account or key",
+    "without": "make-3d builds its own shapes and light"
+  },
+  "hunyuan3d-2": {
+    "for": "Making a 3D model from one image, on your own computer",
+    "manual": "Needs 6 GB of graphics memory for shapes, or 16 GB with textures, and a model download of many GB. Its license doesn't cover use in the EU, the UK or South Korea. Setup: https://github.com/Tencent-Hunyuan/Hunyuan3D-2",
+    "without": "make-3d looks for a ready-made model on Poly Haven, or models it in Blender"
+  },
+  "mapanything": {
+    "for": "Turning photos of a real place or object into a 3D scene",
+    "manual": "Needs Python, a model download of several GB, and ideally an NVIDIA GPU, since it's slow without one. Use the Apache 2.0 model: the default one doesn't allow commercial use. Setup: https://github.com/facebookresearch/map-anything",
+    "without": "make-3d uses the photos as flat images"
+  },
+  "elevenlabs": {
+    "for": "AI voiceover",
+    "connection": "elevenlabs",
+    "install": ["claude mcp add --scope user --transport http elevenlabs https://api.elevenlabs.io/v1/mcp"],
+    "then": "Run /mcp in Claude Code and sign in",
+    "cost": "Uses your ElevenLabs credits",
+    "without": "Record your own voice, or make the video silent"
+  },
+  "canva": {
+    "for": "Designs you can keep editing in Canva",
+    "manual": "Connect Canva in your claude.ai connector settings",
+    "cost": "Some designs and AI features depend on your Canva plan",
+    "without": "make-image gives you finished PNG files"
+  }
+}
