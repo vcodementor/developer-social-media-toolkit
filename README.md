@@ -13,7 +13,7 @@ npm install
 claude --plugin-dir .
 ```
 
-Then fill in [`brand/voice.md`](brand/voice.md), and set your colors and fonts in [`brand/style.css`](brand/style.css).
+The first time you create something, it asks about your brand: name, colors, font and voice. It saves the answers, and everything you make follows them. To set or change it at any time, run `/dev-social-toolkit:make-brand`.
 
 To have it in every folder, install it:
 
@@ -22,7 +22,7 @@ claude plugin marketplace add vcodementor/developer-social-media-toolkit
 claude plugin install dev-social-toolkit@dev-social-toolkit
 ```
 
-An installed plugin is a copy. To use your own brand with it, put a `brand/` folder where you work, which wins over the toolkit's.
+An installed plugin is a copy. Your brand is saved in a `brand/` folder where you work, which wins over the toolkit's, so each project can have its own.
 
 Then run `/dev-social-toolkit:setup` to see which [optional tools](#optional-tools) you have.
 
@@ -92,6 +92,7 @@ Each one also works alone, such as `/dev-social-toolkit:make-image` in Claude Co
 
 | Skill | Makes |
 |---|---|
+| `make-brand` | Your brand's colors, fonts, logo and voice, asked once and used everywhere |
 | `find-trends` | Trending angles on a topic, from Hacker News, DEV, GitHub and the web |
 | `write-post` | Posts, threads, captions and short written stories |
 | `write-blog` | Articles and tutorials in Markdown |

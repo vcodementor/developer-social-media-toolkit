@@ -8,7 +8,7 @@ This repo is a Claude Code plugin called `dev-social-toolkit`. It creates conten
 - **`commands/auto.md`** runs `create.md` without the approvals. It holds only what differs, so change the steps in `create.md`.
 - **Platform facts** live only in `platforms.json`. Skills read them from there and never repeat the numbers.
 - **Where files are saved** is described only in `folders.md`. A skill that saves files points there and says only which of its folders it uses.
-- **Look and voice** live only in `brand/`.
+- **Look and voice** live only in `brand/`. `make-brand` writes them, and every skill that makes content checks `scripts/brand.mjs` first.
 - **Paths:** write repo files as `${CLAUDE_PLUGIN_ROOT}/...`, since the working folder can be any folder.
 - **Other plugins and services** are listed in `tools.json`, each with what happens without it. They are optional, so never add them to `dependencies` in `plugin.json`: one missing plugin would stop this one from loading. A skill names another plugin's skill only with "if it's available", and never copies its text.
 - **Money:** anything that uses credits needs the user's yes first, and a `cost` in `tools.json`.

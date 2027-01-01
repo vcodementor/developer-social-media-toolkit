@@ -9,6 +9,8 @@ Write text that a developer would stop for, and that reads as one person wrote i
 
 Read the platform's `style` and limits in `${CLAUDE_PLUGIN_ROOT}/platforms.json`, and the voice in `brand/voice.md` from the working folder, or `${CLAUDE_PLUGIN_ROOT}/brand/voice.md`.
 
+**Brand first:** run `node "${CLAUDE_PLUGIN_ROOT}/scripts/brand.mjs"` from the user's working folder, unless the brand was already checked in this conversation. If it says `NOT SET UP`, use `make-brand` before you start. Then follow the brand in everything you make.
+
 ## Write
 
 1. **Find the one point.** Finish the sentence "After this, the reader knows that...". Cut everything that doesn't serve it.

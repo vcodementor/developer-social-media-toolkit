@@ -21,6 +21,10 @@ At the end, remind me to restart Claude Code or run `/reload-plugins`.
 
 If I ask what the toolkit uses, show me the lists below.
 
+## Brand
+
+Also run `node "${CLAUDE_PLUGIN_ROOT}/scripts/brand.mjs"` and tell me whether my brand is set up. If it isn't, offer to do it now with `dev-social-toolkit:make-brand`.
+
 ## Where files are saved
 
 If I ask where my files go, explain the layout in `${CLAUDE_PLUGIN_ROOT}/folders.md`. There's nothing to set up: each piece of content gets its own folder in `output/`, in the folder I'm working in.
@@ -36,6 +40,7 @@ Install commands, costs and what happens without each one are in `${CLAUDE_PLUGI
 | `auto` | The whole job, without approvals | Everything below |
 | `create` | The whole job, with approvals | Everything below |
 | `setup` | Checks and installs the tools | |
+| `make-brand` | Asks about your brand once, and saves its colors, fonts and voice | |
 | `find-trends` | Finds trending ideas | `youtube-agent` |
 | `write-post` | Posts, threads and captions | `marketing-skills`, `youtube-agent` |
 | `write-blog` | Articles and tutorials | `claude-seo`, `marketing-skills` |

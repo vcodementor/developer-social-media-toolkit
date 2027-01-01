@@ -4,6 +4,7 @@ import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, test } from 'node:test';
+import { checkBrand, contrast } from '../scripts/brand.mjs';
 import { checkText, countChars, findPlatform } from '../scripts/check.mjs';
 import { createFolder } from '../scripts/folder.mjs';
 import { scoreText } from '../scripts/score.mjs';
@@ -91,8 +92,23 @@ test('gives every piece of content its own folder', () => {
   assert.throws(() => createFolder(out, '!!!', [], day));
 });
 
+test('knows when the brand is set up, and finds colors that are hard to read', () => {
+  const style = readFileSync(join(root, 'brand/style.css'), 'utf8');
+  assert.ok(Math.abs(contrast('#000', '#ffffff') - 21) < 0.01);
+  assert.deepEqual(checkBrand(style, '- **Name:**\n- **Handle:** @me'), { ready: false, problems: [] });
+  assert.equal(checkBrand(style, '- **Name:** Asha').ready, true);
+  assert.match(checkBrand(style.replace('#f5f2ea', '#333333'), '').problems[0], /--text on --bg is hard to read/);
+  assert.match(checkBrand(style.replace('--accent', '--other'), '').problems[0], /no --accent/);
+});
+
+test('every skill that makes content checks the brand first', () => {
+  for (const name of ['write-post', 'write-blog', 'write-script', 'make-image', 'make-video', 'make-3d']) {
+    assert.ok(readFileSync(join(root, 'skills', name, 'SKILL.md'), 'utf8').includes('/scripts/brand.mjs'), name);
+  }
+});
+
 test('every skill that saves files follows folders.md', () => {
-  for (const name of readdirSync(join(root, 'skills')).filter((skill) => /^(write|make)-/.test(skill))) {
+  for (const name of readdirSync(join(root, 'skills')).filter((skill) => /^(write|make)-/.test(skill) && skill !== 'make-brand')) {
     assert.ok(readFileSync(join(root, 'skills', name, 'SKILL.md'), 'utf8').includes('/folders.md'), name);
   }
 });
@@ -115,6 +131,7 @@ test('exposes every workflow as a Copilot skill linked to its shared instruction
     'create-content': 'commands/create.md',
     'find-trends': 'skills/find-trends/SKILL.md',
     'make-3d': 'skills/make-3d/SKILL.md',
+    'make-brand': 'skills/make-brand/SKILL.md',
     'make-image': 'skills/make-image/SKILL.md',
     'make-video': 'skills/make-video/SKILL.md',
     'make-voice': 'skills/make-voice/SKILL.md',

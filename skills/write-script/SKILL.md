@@ -9,6 +9,8 @@ Write a script that someone can record from, and that `make-video` can turn into
 
 Read the platform's `style` and `maxSeconds` in `${CLAUDE_PLUGIN_ROOT}/platforms.json`, and the voice in `brand/voice.md` from the working folder, or `${CLAUDE_PLUGIN_ROOT}/brand/voice.md`.
 
+**Brand first:** run `node "${CLAUDE_PLUGIN_ROOT}/scripts/brand.mjs"` from the user's working folder, unless the brand was already checked in this conversation. If it says `NOT SET UP`, use `make-brand` before you start. Then follow the brand in everything you make.
+
 ## Length
 
 If the user gives none: 20 to 40 seconds for a reel or short, 5 to 15 seconds for an animation, and 3 to 6 minutes for a video. Speech runs at about 2.5 words a second, so count the words with a tool and check that each scene's words fit its time.

@@ -14,6 +14,10 @@ Input: $ARGUMENTS. It can hold:
 
 Some steps work better with other plugins, listed in `${CLAUDE_PLUGIN_ROOT}/tools.json`. Use one when its skill or tool is available to you now, and otherwise do the step without it. Don't stop the work to install anything: mention `/dev-social-toolkit:setup` once, at the end, if one would have helped. This flow's rules win over theirs: never post, never invent facts, and ask before anything with a `cost`.
 
+## Before you start
+
+Run `node "${CLAUDE_PLUGIN_ROOT}/scripts/brand.mjs"` from the folder I'm working in. If it says `NOT SET UP`, use `dev-social-toolkit:make-brand` to ask me about my brand and save it, then go on. If it says `READY`, don't ask: follow that brand in all the words, images and videos.
+
 ## 1. Find the idea
 
 If I gave only a topic name, such as "Docker" or "AI agents", use `dev-social-toolkit:find-trends`, show me its ideas, and wait for me to pick one. If I gave a specific idea, a link, a file or a draft, skip this step, unless I ask for trends.
