@@ -19,7 +19,7 @@ The toolkit has no brand of its own, only blank starter files in `${CLAUDE_PLUGI
 node "${CLAUDE_PLUGIN_ROOT}/scripts/brand.mjs"
 ```
 
-- **READY:** before you build, ask one short question: use the previous brand, another saved one, or a new one? Name the previous one with its main color, font and style, and list the `Saved:` names. Ask once for each piece of content, not again for each skill it uses. If the chosen brand's `voice.md` has no filled `Story:` line, ask for the brand story in the same message, unless the user skipped it before. Add their answer to that file. "Skip" is fine: write `- **Story:** skipped`.
+- **READY:** before you build, ask one short question: use the previous brand, another saved one, or a new one? Name the previous one with its main color, font and style, and list the `Saved:` names. Ask once for each piece of content, not again for each skill it uses. If the chosen brand's `voice.md` has no filled `Story:` line, ask for the brand story in the same message, unless the user skipped it before. Add their answer to that file. "Skip" is fine: write `- **Story:** skipped`. If it has no filled `Chat language:` line, ask that in the same message too, and save it the same way.
   - **Previous:** ask nothing more.
   - **Another:** run `node "${CLAUDE_PLUGIN_ROOT}/scripts/brand.mjs" use NAME`. `use project` goes back to this project's own brand.
   - **New:** ask the questions below and a short name for the brand, then write, show and save it.
@@ -35,7 +35,7 @@ Ask everything in one short message. Leave out what you already know, and say th
 2. **Existing brand:** a website, logo or brand guide to take the look from.
 3. **Colors and style:** the main color, whether dark or light is the default (you make both), and a style such as minimal, bold or playful.
 4. **Font:** a name, or a feeling such as clean, bold, friendly or technical.
-5. **Audience and language:** who it's for, and the language of the content.
+5. **Audience and language:** who it's for, the language of the content, and the language to chat with you in. Simple English is the default for chat.
 6. **Voice:** how it should sound, and two or three posts they like, if they have them.
 7. **Story:** why they do this work, and what they want to be known for.
 

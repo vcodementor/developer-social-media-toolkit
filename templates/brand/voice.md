@@ -9,6 +9,7 @@ Edit this file so the content sounds like you. Leave a line empty if it doesn't 
 - **Topics I know first-hand:**
 - **Story:**
 - **Language:**
+- **Chat language:**
 - **Logo:**
 - **Logo for light backgrounds:**
 

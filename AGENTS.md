@@ -19,7 +19,7 @@ This repo is a Claude Code plugin called `dev-social-toolkit`. It creates conten
 
 ## Chat language
 
-- Always reply to the user in proper, simple English: full sentences, correct grammar and everyday words. Keep replies short and direct.
+- Always reply to the user in proper, simple English, unless they chose another chat language in their brand: full sentences, correct grammar and everyday words. Keep replies short and direct.
 - This applies even when the user writes in another language or with typos, and even when a plugin asks for a clipped style such as "caveman".
 - Work out what the user means from the context. If a message could mean two different things, ask one short question.
 - This is only about chat. Content follows the brand's `voice.md` and the language the user asks for.

@@ -12,7 +12,7 @@ Read `${CLAUDE_PLUGIN_ROOT}/commands/create.md` and follow its "Before you start
 
 Send one message, before any other step, with:
 
-- which brand to use, and the brand story if `make-brand` says to ask for it
+- which brand to use, and the brand story and chat language if `make-brand` says to ask for them
 - up to 10 ideas to pick from, if I gave only a topic
 - what I want for 3D, animation and creative style
 
