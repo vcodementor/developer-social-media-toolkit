@@ -7,6 +7,7 @@ Edit this file so the content sounds like you. Leave a line empty if it doesn't 
 - **Website:**
 - **Who I write for:** software developers
 - **Topics I know first-hand:**
+- **Story:**
 - **Language:**
 - **Logo:**
 - **Logo for light backgrounds:**

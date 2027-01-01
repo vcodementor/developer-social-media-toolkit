@@ -32,7 +32,7 @@ A trend needs at least two separate signals, such as a busy discussion and a new
 
 ## Brainstorm
 
-Before you choose, list about ten angles from what you collected: a question people keep asking, a claim they argue about, a mistake they make, a comparison they want, and something new that few have explained. Drop the ones without proof, and the ones everybody has already covered.
+Before you choose, list about twenty angles from what you collected: a question people keep asking, a claim they argue about, a mistake they make, a comparison they want, and something new that few have explained. Drop the ones without proof, and the ones everybody has already covered.
 
 If the user wants to brainstorm together, use the `brainstorming` skill if it's available, for its conversation only: start from these angles, and stop when the user picks one. Don't write its design document, commit anything or start its next skill.
 
@@ -40,7 +40,7 @@ Never copy someone's post, title or structure. Take the question behind it, and 
 
 ## Return
 
-Up to 5 ideas, best first:
+Up to 10 ideas, best first. Give fewer when the proof is thin, and never pad the list:
 
 | Idea | Why now | Proof | Best format and platform | What I need from you |
 |---|---|---|---|---|
