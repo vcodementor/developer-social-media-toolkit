@@ -12,7 +12,7 @@ You animate an HTML page, and a script renders it frame by frame to MP4. It suit
 
 Start from an approved script. If there is none, use the `write-script` skill first. Take the size and the longest length from the platform's `reel`, `story` or `video` entry in `${CLAUDE_PLUGIN_ROOT}/platforms.json`.
 
-**Brand first:** run `node "${CLAUDE_PLUGIN_ROOT}/scripts/brand.mjs"` from the user's working folder, unless the brand was already checked in this conversation. If it says `NOT SET UP`, use `make-brand` before you start. Then follow the files it prints, `Look:` and `Voice:`, in everything you make.
+**Brand first:** run `node "${CLAUDE_PLUGIN_ROOT}/scripts/brand.mjs"` from the user's working folder, unless the brand was already checked in this conversation. If it says `NOT SET UP`, use `make-brand` before you start. If it says `READY`, first ask which brand to use, as `make-brand` says under "Check". Then follow the files it prints, `Look:` and `Voice:`, in everything you make.
 
 ## Voice
 

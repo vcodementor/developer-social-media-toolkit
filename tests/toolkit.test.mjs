@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, 
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, test } from 'node:test';
-import { brandFile, checkBrand, contrast } from '../scripts/brand.mjs';
+import { brandFile, checkBrand, contrast, savedBrands, useBrand } from '../scripts/brand.mjs';
 import { checkText, countChars, findPlatform } from '../scripts/check.mjs';
 import { createFolder } from '../scripts/folder.mjs';
 import { scoreText } from '../scripts/score.mjs';
@@ -134,6 +134,15 @@ test("uses the project's brand, then the user's, then the blank starter", () => 
   assert.equal(brandFile('style.css', project, home), join(mine, 'style.css'));
   writeFileSync(join(theirs, 'style.css'), '');
   assert.equal(brandFile('style.css', project, home), join(theirs, 'style.css'));
+  const other = join(home, '.dev-social-toolkit/brands/acme');
+  mkdirSync(other, { recursive: true });
+  writeFileSync(join(other, 'style.css'), '');
+  assert.deepEqual(savedBrands(home), ['default', 'acme']);
+  useBrand('acme', project, home);
+  assert.equal(brandFile('style.css', project, home), join(other, 'style.css'));
+  useBrand('project', project, home);
+  assert.equal(brandFile('style.css', project, home), join(theirs, 'style.css'));
+  assert.throws(() => useBrand('../x', project, home), /No brand named/);
   assert.equal(checkBrand('', readFileSync(join(root, 'templates/brand/voice.md'), 'utf8')).ready, false);
 });
 

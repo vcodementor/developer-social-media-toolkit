@@ -9,7 +9,7 @@ Write ads that the user enters in the platform's ads manager. Never open an ad a
 
 Read the platform's ad entries in `${CLAUDE_PLUGIN_ROOT}/platforms.json`: the ones that start with `ad-`, `search-` or `display-`. Their `maxChars` is what shows without being cut off, which can be shorter than what the platform accepts. Follow each `note`. If the platform has no ad entries, look up its official ad specs and show the links, or say that it doesn't sell ads.
 
-**Brand first:** run `node "${CLAUDE_PLUGIN_ROOT}/scripts/brand.mjs"` from the user's working folder, unless the brand was already checked in this conversation. If it says `NOT SET UP`, use `make-brand` before you start. Then follow the files it prints, `Look:` and `Voice:`, in everything you make, with the voice in the `Voice:` file that `brand.mjs` prints.
+**Brand first:** run `node "${CLAUDE_PLUGIN_ROOT}/scripts/brand.mjs"` from the user's working folder, unless the brand was already checked in this conversation. If it says `NOT SET UP`, use `make-brand` before you start. If it says `READY`, first ask which brand to use, as `make-brand` says under "Check". Then follow the files it prints, `Look:` and `Voice:`, in everything you make, with the voice in the `Voice:` file that `brand.mjs` prints.
 
 ## Ask once
 

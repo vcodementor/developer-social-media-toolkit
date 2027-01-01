@@ -56,18 +56,40 @@
     "without": "write-post and write-ad do it alone"
   },
   "ui-ux-pro-max": {
-    "for": "Color palettes, font pairs, and layout styles for images",
+    "for": "Color palettes, font pairs, and layout styles for brands and images",
     "plugin": "ui-ux-pro-max@ui-ux-pro-max-skill",
-    "skills": ["ui-ux-pro-max", "banner-design"],
+    "skills": ["ui-ux-pro-max", "banner-design", "brand"],
     "install": ["claude plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill", "claude plugin install ui-ux-pro-max@ui-ux-pro-max-skill"],
-    "without": "make-image uses the brand's style.css alone"
+    "without": "make-brand picks colors and fonts alone, and make-image uses the brand's style.css alone"
   },
   "unslop": {
-    "for": "Removing the AI-made look from images and video frames",
+    "for": "Removing the AI-made look from brand samples, images and video frames",
     "plugin": "unslop@heydamir",
     "skills": ["unslop"],
     "install": ["claude plugin marketplace add heydamir/unslop", "claude plugin install unslop@heydamir"],
     "without": "make-image follows its own design rules"
+  },
+  "frontend-design": {
+    "for": "A distinct visual direction for a new brand",
+    "plugin": "frontend-design@claude-plugins-official",
+    "skills": ["frontend-design"],
+    "install": ["claude plugin marketplace add anthropics/claude-plugins-official", "claude plugin install frontend-design@claude-plugins-official"],
+    "without": "make-brand chooses the direction alone"
+  },
+  "taste-skill": {
+    "for": "Checking that a new brand doesn't look generic",
+    "plugin": "taste-skill@taste-skill",
+    "skills": ["design-taste-frontend"],
+    "install": ["claude plugin marketplace add Leonxlnx/taste-skill", "claude plugin install taste-skill@taste-skill"],
+    "without": "make-brand chooses the direction alone"
+  },
+  "astryx": {
+    "for": "Color, type and spacing tokens to compare a new brand with",
+    "plugin": "astryx@astryx",
+    "skills": ["astryx"],
+    "install": ["claude plugin marketplace add meta/astryx", "claude plugin install astryx@astryx"],
+    "then": "Its skill uses the astryx command on this computer",
+    "without": "make-brand picks its own tokens"
   },
   "hyperframes": {
     "for": "Videos with recorded footage, music, or ready-made motion blocks",

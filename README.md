@@ -114,7 +114,7 @@ Each one also works alone, such as `/dev-social-toolkit:make-image` in Claude Co
 
 | Skill | Makes |
 |---|---|
-| `make-brand` | Your brand's colors in a dark and a light look, fonts, logo and voice, asked once and used everywhere |
+| `make-brand` | Your brand's colors in a dark and a light look, fonts, logo and voice, saved under a name. Before each build you choose the previous brand, another one or a new one |
 | `find-trends` | Trends, research and brainstormed angles on a topic, from Hacker News, DEV, GitHub and the web, plus Reddit, X and more with last30days |
 | `write-post` | Posts, threads, captions and short written stories |
 | `write-ad` | Paid ads with versions to test, and a campaign setup sheet |
@@ -145,7 +145,10 @@ The toolkit works without these, and uses each one when you have it. `/dev-socia
 | [Claude SEO](https://github.com/AgriciDaniel/claude-seo) | Search words, article briefs and content checks |
 | [Marketing skills](https://github.com/coreyhaines31/marketingskills) | Hooks, content ideas, copy editing and ad ideas |
 | [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Palettes, font pairs and layouts |
-| [Unslop](https://github.com/heydamir/unslop) | Images that don't look AI-made |
+| [Frontend Design](https://github.com/anthropics/claude-plugins-official) | A distinct look for a new brand |
+| [Taste Skill](https://github.com/Leonxlnx/taste-skill) | Brands that don't look generic |
+| [Astryx](https://github.com/meta/astryx) | Color, type and spacing tokens |
+| [Unslop](https://github.com/heydamir/unslop) | Brands and images that don't look AI-made |
 | [HyperFrames](https://github.com/heygen-com/hyperframes) | Videos with recorded footage, music and motion blocks |
 | [Blender](https://www.blender.org) and [MCP for Blender](https://github.com/ahujasid/mcp-for-blender) | Realistic 3D, and rigging |
 | [Poly Haven](https://polyhaven.com) | Free CC0 models, textures and lighting for 3D. Nothing to install |

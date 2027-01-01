@@ -27,7 +27,7 @@ Before each step, look through the skills and connected tools you have now, incl
 
 ## Still stop for
 
-- **No brand yet:** ask me the `make-brand` questions, once. After I answer, save the brand without waiting for a yes, and show me the sample at the end. When the brand is ready, never ask about it: if only its dark or light look is missing, add that one and show me the sample at the end.
+- **No brand yet:** ask me the `make-brand` questions, once. After I answer, save the brand without waiting for a yes, and show me the sample at the end. When the brand is ready, still ask me once, before building, whether to use the previous brand, another saved one or a new one, as `make-brand` says under "Check". If only its dark or light look is missing, add that one and show me the sample at the end.
 - **No source at all:** ask what it's about.
 - **Money or credits:** take the free way and don't ask. Use a paid tool only if my input names it and agrees to the cost.
 - **Posting, uploading, scheduling, or changing or deleting my existing work:** never do these.

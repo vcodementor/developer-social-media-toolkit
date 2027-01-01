@@ -1,14 +1,38 @@
 #!/usr/bin/env node
-// Says which brand files are in use, whether the brand is set up, and which colors are hard to read. It changes nothing.
-import { existsSync, readFileSync } from 'node:fs';
+// Says which brand files are in use, whether the brand is set up, and which colors are hard to read. It changes nothing, except with `use NAME`, which picks the brand for this folder.
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-// The project's own brand wins, then the user's, then the blank starter, which has plain colors and no name.
+// Saved brands: `default` is the user's first one, and the others are in brands/NAME.
+const savedFolder = (name, home) => resolve(home, '.dev-social-toolkit', name === 'default' ? 'brand' : `brands/${name}`);
+export function savedBrands(home = homedir()) {
+  const others = resolve(home, '.dev-social-toolkit/brands');
+  return ['default', ...(existsSync(others) ? readdirSync(others).sort() : [])].filter((name) => existsSync(savedFolder(name, home)));
+}
+
+const choicesFile = (home) => resolve(home, '.dev-social-toolkit/chosen.json');
+const choices = (home) => (existsSync(choicesFile(home)) ? JSON.parse(readFileSync(choicesFile(home), 'utf8')) : {});
+export const chosenBrand = (cwd = process.cwd(), home = homedir()) => choices(home)[resolve(cwd)];
+
+// `project` drops the choice, so the order without one applies again.
+// shortcut: one choice for each folder, so two jobs at once in the same folder share it; add a --brand flag if that happens.
+export function useBrand(name, cwd = process.cwd(), home = homedir()) {
+  const names = [...savedBrands(home), 'project'];
+  if (!names.includes(name)) throw new Error(`No brand named "${name}". Choose from: ${names.join(', ')}`);
+  const all = choices(home);
+  if (name === 'project') delete all[resolve(cwd)];
+  else all[resolve(cwd)] = name;
+  mkdirSync(resolve(home, '.dev-social-toolkit'), { recursive: true });
+  writeFileSync(choicesFile(home), JSON.stringify(all, null, 2));
+}
+
+// The brand chosen for this folder wins, then the project's own, then the user's, then the blank starter, which has plain colors and no name.
 export function brandFile(name, cwd = process.cwd(), home = homedir()) {
-  return [resolve(cwd, 'brand', name), resolve(home, '.dev-social-toolkit/brand', name)].find((file) => existsSync(file))
-    ?? resolve(import.meta.dirname, '../templates/brand', name);
+  const chosen = chosenBrand(cwd, home);
+  return [...(chosen ? [resolve(savedFolder(chosen, home), name)] : []), resolve(cwd, 'brand', name), resolve(savedFolder('default', home), name)]
+    .find((file) => existsSync(file)) ?? resolve(import.meta.dirname, '../templates/brand', name);
 }
 
 const luminance = (hex) => {
@@ -49,9 +73,19 @@ export function checkBrand(style, voice) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const [command, name] = process.argv.slice(2);
+  if (command === 'use') {
+    try {
+      useBrand(name);
+    } catch (error) {
+      console.error(error.message);
+      process.exit(1);
+    }
+  }
   const [style, voice] = ['style.css', 'voice.md'].map((name) => brandFile(name));
   const { ready, problems } = checkBrand(readFileSync(style, 'utf8'), readFileSync(voice, 'utf8'));
   console.log(ready ? 'READY' : 'NOT SET UP: voice.md has no name');
   console.log(`Look:  ${style}\nVoice: ${voice}`);
+  console.log(`Saved: ${savedBrands().join(', ') || 'none'}\nChosen here before: ${chosenBrand() ?? 'none'}`);
   for (const problem of problems) console.log(`FIX ${problem}`);
 }

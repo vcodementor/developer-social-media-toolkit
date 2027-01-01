@@ -41,7 +41,7 @@ Install commands, costs and what happens without each one are in `${CLAUDE_PLUGI
 | `create` | The whole job, with approvals. Say "grill me" to test the idea first | Everything below, `mattpocock-skills` and `superpowers` |
 | `ads` | Paid ads for each platform, with a campaign setup sheet | Everything below |
 | `setup` | Checks and installs the tools | |
-| `make-brand` | Asks about your brand once, and saves its colors, fonts and voice | |
+| `make-brand` | Saves your colors, fonts and voice, and asks before each build which saved brand to use, or a new one | `ui-ux-pro-max`, `frontend-design`, `taste-skill`, `astryx`, `unslop` |
 | `find-trends` | Finds trends, researches a topic and brainstorms ideas | `last30days`, `superpowers`, `youtube-agent` |
 | `write-post` | Posts, threads and captions | `marketing-skills`, `youtube-agent` |
 | `write-ad` | Paid ads, with versions to test | `marketing-skills` |
@@ -63,7 +63,10 @@ Install commands, costs and what happens without each one are in `${CLAUDE_PLUGI
 | `youtube-agent` | `yt-viral`, `yt-script`, `yt-package`, `yt-seo`, `yt-chapters`, `yt-shorts`, `yt-retention` |
 | `claude-seo` | `seo-content-brief`, `seo-content`, `seo-geo` |
 | `marketing-skills` | `social`, `content-strategy`, `copywriting`, `copy-editing`, `ad-creative`, `ads` |
-| `ui-ux-pro-max` | `ui-ux-pro-max`, `banner-design` |
+| `ui-ux-pro-max` | `ui-ux-pro-max`, `banner-design`, `brand` |
+| `frontend-design` | `frontend-design` |
+| `taste-skill` | `design-taste-frontend` |
+| `astryx` | `astryx` |
 | `unslop` | `unslop` |
 | `hyperframes` | `hyperframes`, `media-use`, `hyperframes-registry` |
 | `mcp-for-blender` | None: it adds an MCP server |

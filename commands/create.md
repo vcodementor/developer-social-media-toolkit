@@ -16,7 +16,7 @@ Some steps work better with other plugins, listed in `${CLAUDE_PLUGIN_ROOT}/tool
 
 ## Before you start
 
-Run `node "${CLAUDE_PLUGIN_ROOT}/scripts/brand.mjs"` from the folder I'm working in. If it says `NOT SET UP`, use `dev-social-toolkit:make-brand` to ask me about my brand and save it, then go on. If it says `READY`, don't ask: follow that brand in all the words, images and videos. If a `FIX` line says the dark or light look is missing, add it with `dev-social-toolkit:make-brand` first.
+Run `node "${CLAUDE_PLUGIN_ROOT}/scripts/brand.mjs"` from the folder I'm working in. If it says `NOT SET UP`, use `dev-social-toolkit:make-brand` to ask me about my brand and save it, then go on. If it says `READY`, ask me whether to use the previous brand, another saved one or a new one, as `make-brand` says under "Check", and wait for my answer. Then follow that brand in all the words, images and videos. If a `FIX` line says the dark or light look is missing, add it with `dev-social-toolkit:make-brand` first.
 
 ## 1. Find the idea
 

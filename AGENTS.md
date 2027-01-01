@@ -9,7 +9,7 @@ This repo is a Claude Code plugin called `dev-social-toolkit`. It creates conten
 - **`commands/ads.md`** runs `create.md` for paid ads, and holds only what differs. It never publishes an ad, signs in to an ad account or spends money.
 - **Platform facts** live only in `platforms.json`. Skills read them from there and never repeat the numbers.
 - **Where files are saved** is described only in `folders.md`. A skill that saves files points there and says only which of its folders it uses.
-- **Look and voice** come from the files that `scripts/brand.mjs` prints: the project's, then the user's in `~/.dev-social-toolkit/brand/`, then the blank starter in `templates/brand/`. This repo holds no brand: never add anyone's name, logo or colors to it. `make-brand` writes the user's, and every skill that makes content checks `scripts/brand.mjs` first.
+- **Look and voice** come from the files that `scripts/brand.mjs` prints: the one chosen for the working folder, then the project's, then the user's in `~/.dev-social-toolkit/brand/`, then the blank starter in `templates/brand/`. This repo holds no brand: never add anyone's name, logo or colors to it. `make-brand` writes the user's, and every skill that makes content checks `scripts/brand.mjs` first.
 - **Paths:** write repo files as `${CLAUDE_PLUGIN_ROOT}/...`, since the working folder can be any folder.
 - **Other plugins and services** are listed in `tools.json`, each with what happens without it. They are optional, so never add them to `dependencies` in `plugin.json`: one missing plugin would stop this one from loading. A skill names another plugin's skill only with "if it's available", and never copies its text.
 - **Money:** anything that uses credits needs the user's yes first, and a `cost` in `tools.json`.
