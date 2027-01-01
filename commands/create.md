@@ -25,6 +25,7 @@ You are the orchestrator. You talk with me, keep the order of the steps, and giv
 |---|---|
 | `dev-social-toolkit:researcher` | 1 and 2 |
 | `dev-social-toolkit:writer` | 4, the words |
+| `dev-social-toolkit:marketer` | 4, the post and hashtags |
 | `dev-social-toolkit:designer` | 5, images and 3D |
 | `dev-social-toolkit:sound-maker` | 5, before the video |
 | `dev-social-toolkit:video-maker` | 5, the video |
@@ -78,7 +79,7 @@ Then write all the words, since they're quick to change and rendering isn't:
 | Words on an image, a carousel, a slide deck or an Instagram or Facebook story | `dev-social-toolkit:make-image`, its "Plan the slides" part |
 | Words to be spoken in an audio file | `dev-social-toolkit:write-script` |
 
-Every piece also gets, for each platform, the post to publish with it and its hashtags, from `dev-social-toolkit:write-post`: images, carousels, videos, audio, voiceovers and blogs. YouTube also gets a title.
+Every piece also gets, for each platform, the post to publish with it and its hashtags, from `dev-social-toolkit:write-caption`: images, carousels, videos, audio, voiceovers and blogs. YouTube also gets a title.
 
 Before I see it, check the words for marketing with the `copy-editing` or `social` skill, and blogs and YouTube text for search with `seo-content`, if they're available. Take a suggestion only if it stays true to the source and the voice. Then check all of it with `dev-social-toolkit:check-writing`, and fix what it finds.
 

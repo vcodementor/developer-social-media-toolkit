@@ -135,6 +135,7 @@ Each one also works alone, such as `/dev-social-toolkit:make-image` in Claude Co
 | `make-video` | Animations, reels and videos |
 | `make-3d` | 3D images and animations with three.js or Blender |
 | `make-voice` | A voiceover or audio file, yours or AI, with timed captions from Whisper |
+| `write-caption` | Post text and hashtags for each platform, with SEO and marketing skills |
 | `make-music` | Sound effects and music, mixed under the voice |
 
 ## Agents
@@ -145,6 +146,7 @@ In Claude Code, the command you run is the orchestrator: it talks with you and g
 |---|---|
 | `researcher` | Trends, sources and facts |
 | `writer` | Scripts, posts, articles and ads |
+| `marketer` | Post text and hashtags |
 | `designer` | Images, slides, thumbnails and 3D |
 | `sound-maker` | Voiceover, sound effects and music |
 | `video-maker` | Reels, videos and animations |

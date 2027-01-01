@@ -161,7 +161,7 @@ test("uses the project's brand, then the user's, then the blank starter", () => 
 });
 
 test('every skill that makes content checks the brand first', () => {
-  for (const name of ['write-ad', 'write-post', 'write-blog', 'write-script', 'make-image', 'make-video', 'make-3d']) {
+  for (const name of ['write-ad', 'write-caption', 'write-post', 'write-blog', 'write-script', 'make-image', 'make-video', 'make-3d']) {
     assert.ok(readFileSync(join(root, 'skills', name, 'SKILL.md'), 'utf8').includes('/scripts/brand.mjs'), name);
   }
 });
@@ -200,6 +200,7 @@ test('exposes every workflow as a Copilot skill linked to its shared instruction
     'show-tools': 'commands/setup.md',
     'write-ad': 'skills/write-ad/SKILL.md',
     'write-blog': 'skills/write-blog/SKILL.md',
+    'write-caption': 'skills/write-caption/SKILL.md',
     'write-post': 'skills/write-post/SKILL.md',
     'write-script': 'skills/write-script/SKILL.md',
   };

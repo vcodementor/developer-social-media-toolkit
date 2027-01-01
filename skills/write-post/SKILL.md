@@ -24,14 +24,6 @@ For a **thread**, each post makes sense alone and fits the limit by itself. The 
 
 For several platforms, write each from the point up. Don't trim one text to fit everywhere.
 
-## Hashtags and search
-
-When the post goes with an image, video, audio file or blog, write it for each platform by itself.
-
-- Put the words people would search for in the first line, in plain sentences.
-- End with hashtags that fit the platform's `style` and limit: a few specific ones beat broad ones. Use none where the platform doesn't use them.
-- Use `social` for the hook and hashtags, and `seo-content` or `seo-geo` for search words, if they're available.
-
 ## Other skills, when available
 
 - **`social`** or **`copywriting`** for more hooks to choose from, and **`copy-editing`** for a last pass.

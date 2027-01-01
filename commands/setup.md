@@ -45,6 +45,7 @@ Install commands, costs and what happens without each one are in `${CLAUDE_PLUGI
 | `make-brand` | Saves your colors, fonts, voice and story, and asks before each build which saved brand to use, or a new one | `ui-ux-pro-max`, `frontend-design`, `taste-skill`, `astryx`, `unslop` |
 | `find-trends` | Finds trends, researches a topic and brainstorms ideas | `last30days`, `superpowers`, `youtube-agent` |
 | `write-post` | Posts, threads and captions | `marketing-skills`, `youtube-agent` |
+| `write-caption` | Post text and hashtags for each platform | `marketing-skills`, `claude-seo`, `youtube-agent` |
 | `write-ad` | Paid ads, with versions to test | `marketing-skills` |
 | `write-blog` | Articles and tutorials | `claude-seo`, `marketing-skills` |
 | `write-script` | Timed video scripts | `youtube-agent` |
@@ -57,7 +58,7 @@ Install commands, costs and what happens without each one are in `${CLAUDE_PLUGI
 
 ### Agents
 
-`create`, `auto`, `ads` and `reel` give the work to these agents: `researcher`, `writer`, `designer`, `sound-maker`, `video-maker` and `reviewer`.
+`create`, `auto`, `ads` and `reel` give the work to these agents: `researcher`, `writer`, `marketer`, `designer`, `sound-maker`, `video-maker` and `reviewer`.
 
 ### Plugins
 
